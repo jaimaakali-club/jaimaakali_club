@@ -1567,7 +1567,7 @@
     const STORAGE_KEY = 'jmk_sporting_club_sisauda_v1';
     const FB_URL_STORAGE_KEY = 'jmk_firebase_db_url_v1';
     // यदि आप GitHub Pages पर एक ही स्थायी लिंक चाहते हैं, तो नीचे अपना Firebase Realtime Database URL डाल दें:
-    const FIREBASE_DB_URL = '';
+    const FIREBASE_DB_URL = 'https://jaimaakaliclub-a61e1-default-rtdb.firebaseio.com';
 
     const DEFAULT_STATE = {
       club: {
@@ -1807,11 +1807,14 @@
         if (res.ok) {
           lastCloudTimestamp = payload.updatedAt;
           setCloudStatusUI(true, '🟢 लाइव सिंक चालू');
+          return true;
         } else {
           setCloudStatusUI(false, '⚠️ क्लाउड अनुमति त्रुटि');
+          return false;
         }
       } catch (e) {
         setCloudStatusUI(false, '⚠️ ऑफ़लाइन / लोकल मोड');
+        return false;
       }
     }
 
@@ -3201,9 +3204,13 @@
         }
         try { localStorage.setItem(FB_URL_STORAGE_KEY, rawUrl); } catch (err) {}
         showToast('Firebase से कनेक्ट किया जा रहा है...');
-        await pushStateToCloud();
+        const ok = await pushStateToCloud();
         startCloudPolling();
-        showToast('लाइव क्लाउड सिंक चालू हो गया!');
+        if (ok) {
+          showToast('🟢 लाइव क्लाउड सिंक चालू हो गया!');
+        } else {
+          showToast('⚠️ Firebase कनेक्ट नहीं हो पाया — URL व Rules (.read/.write: true) जांचें।');
+        }
       });
 
       document.getElementById('copyFirebaseLiveLinkBtn').addEventListener('click', () => {
