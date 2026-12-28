@@ -57,6 +57,12 @@
       'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
     };
 
+    window.renderIconSvg = function(name, cls) {
+      const inner = ICONS[name] || ICONS['star'];
+      const c = cls || 'h-4 w-4';
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${c}" data-lucide-svg="${name}">${inner}</svg>`;
+    };
+
     window.lucide = {
       createIcons: function() {
         const els = document.querySelectorAll('i[data-lucide]');
@@ -1794,7 +1800,8 @@
           inauguration: state.inauguration || {},
           closing: state.closing || {},
           nextMatch: state.nextMatch || {},
-          teams: state.teams,
+          teams: Array.isArray(state.teams) ? state.teams : [],
+          teamsCount: Array.isArray(state.teams) ? state.teams.length : 0,
           match: state.match,
           matchHistory: state.matchHistory,
           bracket: state.bracket
@@ -1836,9 +1843,11 @@
         }
         const data = await res.json();
         setCloudStatusUI(true, '🟢 लाइव सिंक चालू');
-        if (data && data.club && Array.isArray(data.teams)) {
+        if (data && data.club && (Array.isArray(data.teams) || data.teamsCount === 0)) {
           if (showNotification || !lastCloudTimestamp || (data.updatedAt && data.updatedAt > lastCloudTimestamp)) {
             lastCloudTimestamp = data.updatedAt || Date.now();
+            if (!Array.isArray(data.teams)) data.teams = [];
+            if (!Array.isArray(data.matchHistory)) data.matchHistory = [];
             state = Object.assign(deepClone(DEFAULT_STATE), data);
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
             renderAll();
@@ -1925,7 +1934,8 @@
         return `<div class="${sizeCls} shrink-0 overflow-hidden rounded-full border-2 border-amber-400/90 bg-slate-900 shadow-lg"><img src="${escapeHtml(o.photo)}" alt="${escapeHtml(o.names)}" class="h-full w-full object-cover" /></div>`;
       }
       const ic = getOfficerRoleIcon(o && o.role);
-      return `<div class="flex ${sizeCls} shrink-0 items-center justify-center rounded-full border-2 border-amber-400/55 bg-gradient-to-br from-amber-500/20 to-red-700/25 text-amber-300 shadow-inner"><i data-lucide="${ic}" class="${iconCls}"></i></div>`;
+      const svg = window.renderIconSvg ? window.renderIconSvg(ic, iconCls) : `<i data-lucide="${ic}" class="${iconCls}"></i>`;
+      return `<div class="flex ${sizeCls} shrink-0 items-center justify-center rounded-full border-2 border-amber-400/55 bg-gradient-to-br from-amber-500/20 to-red-700/25 text-amber-300 shadow-inner">${svg}</div>`;
     }
 
     function compressImageFile(file, maxSize, callback) {
@@ -2012,7 +2022,7 @@
       strip.innerHTML = state.officers.map((o, idx) => `
         <div class="group relative flex w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.6rem)] items-center gap-3 rounded-2xl border border-amber-400/35 bg-slate-950/85 px-3 py-2.5 text-left shadow-md transition hover:border-amber-400">
           <button type="button" data-hero-edit-officer="${idx}" class="admin-only absolute right-1.5 top-1.5 rounded-md bg-slate-800/90 p-1 text-amber-300 hover:bg-amber-500 hover:text-slate-950" title="बदलें">
-            <i data-lucide="pencil" class="h-3 w-3"></i>
+            ${window.renderIconSvg ? window.renderIconSvg('pencil', 'h-3 w-3') : '<i data-lucide="pencil" class="h-3 w-3"></i>'}
           </button>
           ${renderOfficerAvatarHtml(o, 'h-14 w-14 xl:h-16 xl:w-16', 'h-6 w-6 xl:h-7 xl:w-7')}
           <div class="min-w-0 flex-1 text-center">
@@ -2051,6 +2061,7 @@
       if (ns) ns.textContent = `${state.match.runs}/${state.match.wickets}`;
       if (ss) ss.textContent = `${state.teams.length} टीमें • ${state.officers.length + state.workers.length} सदस्य`;
       applyAdminModeUI();
+      if (window.lucide) window.lucide.createIcons();
     }
 
     function renderScoreboard() {
@@ -2160,9 +2171,21 @@
       }
     }
 
+    function syncTeamCounters() {
+      const count = Array.isArray(state.teams) ? state.teams.length : 0;
+      const memberCount = (state.officers ? state.officers.length : 0) + (state.workers ? state.workers.length : 0);
+      const st = document.getElementById('statTeamsCount');
+      const nt = document.getElementById('navTeamsBadge');
+      const ss = document.getElementById('sidebarSummaryText');
+      if (st) st.textContent = count;
+      if (nt) nt.textContent = count;
+      if (ss) ss.textContent = `${count} टीमें • ${memberCount} सदस्य`;
+    }
+
     function renderTeams() {
+      syncTeamCounters();
       const grid = document.getElementById('teamsGrid');
-      if (state.teams.length === 0) {
+      if (!Array.isArray(state.teams) || state.teams.length === 0) {
         grid.innerHTML = '<div class="glass-panel col-span-full rounded-2xl p-6 text-center text-sm text-slate-400">अभी कोई टीम नहीं जुड़ी है। ऊपर "नई टीम जोड़ें" बटन पर क्लिक करें।</div>';
         return;
       }
@@ -2810,6 +2833,7 @@
           const team = getTeamById(id);
           openConfirm('टीम हटाएं?', `क्या आप "${team ? team.name : ''}" को सूची से हटाना चाहते हैं?`, () => {
             state.teams = state.teams.filter(t => t.id !== id);
+            syncTeamCounters();
             saveState();
             renderAll();
             showToast('टीम हटाई गई।');
