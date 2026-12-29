@@ -710,6 +710,74 @@
       border-color: rgba(251, 191, 36, 0.6) !important;
     }
 
+  
+    /* ===== ADMIN-CONTROLLED BLINKING PROMO / INAUGURATION HIGHLIGHT ===== */
+    @keyframes promoGlowBlink {
+      0%, 100% {
+        border-color: rgba(251, 191, 36, 0.95);
+        box-shadow: 0 0 18px rgba(251, 191, 36, 0.45), 0 0 36px rgba(239, 68, 68, 0.25);
+        background-position: 0% 50%;
+      }
+      50% {
+        border-color: rgba(248, 113, 113, 0.98);
+        box-shadow: 0 0 28px rgba(239, 68, 68, 0.62), 0 0 48px rgba(251, 191, 36, 0.4);
+        background-position: 100% 50%;
+      }
+    }
+    @keyframes promoBadgeFlash {
+      0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 14px rgba(251, 191, 36, 0.85); }
+      50% { transform: scale(1.07); opacity: 0.78; box-shadow: 0 0 24px rgba(239, 68, 68, 0.95); }
+    }
+    .promo-blink-card {
+      background: linear-gradient(90deg, rgba(127, 29, 29, 0.92), rgba(146, 64, 14, 0.92), rgba(6, 78, 59, 0.92), rgba(127, 29, 29, 0.92));
+      background-size: 240% 240%;
+      animation: promoGlowBlink 1.8s ease-in-out infinite;
+    }
+    .promo-blink-badge {
+      animation: promoBadgeFlash 1.1s ease-in-out infinite;
+    }
+
+    @keyframes promoWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-4deg) scale(1.06); }
+      40% { transform: rotate(4deg) scale(1.06); }
+      60% { transform: rotate(-2.5deg) scale(1.03); }
+      80% { transform: rotate(2.5deg) scale(1.03); }
+    }
+    @keyframes promoMarquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .promo-mode-blink .promo-blink-badge {
+      animation: promoBadgeFlash 1.1s ease-in-out infinite;
+    }
+    .promo-mode-wobble .promo-blink-badge {
+      animation: promoWobble 1.2s ease-in-out infinite;
+    }
+    .promo-mode-marquee .promo-text-wrap {
+      overflow: hidden;
+      flex: 1 1 auto;
+      white-space: nowrap;
+    }
+    .promo-mode-marquee #promoBlinkText {
+      display: inline-block;
+      padding-left: 2rem;
+      animation: promoMarquee 11s linear infinite;
+    }
+    .promo-mode-all .promo-blink-badge {
+      animation: promoWobble 1.1s ease-in-out infinite, promoBadgeFlash 1.3s ease-in-out infinite;
+    }
+    .promo-mode-all .promo-text-wrap {
+      overflow: hidden;
+      flex: 1 1 auto;
+      white-space: nowrap;
+    }
+    .promo-mode-all #promoBlinkText {
+      display: inline-block;
+      padding-left: 2rem;
+      animation: promoMarquee 11s linear infinite;
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-amber-400 selection:text-slate-950">
@@ -1401,6 +1469,18 @@
     <!-- Live Opening / Closing Ceremony Strip (Visible ONLY when Admin turns Opening or Closing ON) -->
     <div id="liveCeremonyBanner" class="mb-4 hidden rounded-2xl border border-amber-400/65 bg-gradient-to-r from-red-950/90 via-amber-950/75 to-slate-900/95 p-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
       <div id="liveCeremonyBannerContent" class="flex flex-wrap items-center justify-between gap-3"></div>
+    </div>
+
+    <!-- Admin-Controlled Blinking Promo / Inauguration Highlight Banner -->
+    <div id="promoBlinkBanner" class="promo-blink-card mb-4 hidden items-center justify-center gap-3 rounded-2xl border-2 px-4 py-3 text-center sm:px-6">
+      <span id="promoBlinkBadge" class="promo-blink-badge inline-flex shrink-0 items-center gap-1.5 rounded-full border border-amber-200 bg-gradient-to-r from-red-600 via-amber-500 to-red-600 px-3.5 py-1 text-xs font-black tracking-wide text-white sm:text-sm">
+        🔥 जल्द शुरू!
+      </span>
+      <div class="promo-text-wrap min-w-0">
+        <span id="promoBlinkText" class="text-sm font-black text-amber-100 drop-shadow sm:text-base">
+          भव्य क्रिकेट टूर्नामेंट का जल्द शुभारंभ होने वाला है!
+        </span>
+      </div>
     </div>
 
     <!-- Live Upcoming Match Countdown Strip (Hidden when Admin turns it OFF) -->
@@ -2164,6 +2244,39 @@
           </div>
         </div>
 
+        <!-- Blinking Promo / Inauguration Highlight (ON/OFF by Admin) -->
+        <div class="mt-4 rounded-2xl border border-amber-400/50 bg-slate-950/65 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-black text-amber-300">✨ ब्लिंक करने वाली उद्घाटन / घोषणा पट्टी</div>
+              <div class="text-[11px] text-slate-300">इसे ON करते ही मुख्य पेज पर चमचमाता हुआ बैज (जैसे "जल्द शुरू!", "उद्घाटन!", "खुला है!") ब्लिंक करके दिखेगा।</div>
+            </div>
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-amber-400/45 bg-amber-500/15 px-3 py-1.5 text-xs font-extrabold text-amber-200">
+              <input id="promoBlinkEnabled" type="checkbox" class="h-4 w-4 accent-amber-400" />
+              <span>दिखाएं (ON)</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-4">
+            <div>
+              <label class="mb-1 block text-[11px] font-bold text-slate-300">ब्लिंक बैज (छोटा शब्द)</label>
+              <input id="promoBlinkBadgeInput" type="text" placeholder="🔥 जल्द शुरू!" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-amber-200 focus:border-amber-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] font-bold text-slate-300">एनिमेशन का तरीक़ा</label>
+              <select id="promoBlinkStyleSelect" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-amber-100 focus:border-amber-400 focus:outline-none">
+                <option value="all">सब एक साथ (चलते + हिलते + चमक)</option>
+                <option value="marquee">चलते हुए (Scrolling Text)</option>
+                <option value="wobble">हिलते हुए (Bounce / Shake)</option>
+                <option value="blink">ब्लिंक व चमक (Flash Glow)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="mb-1 block text-[11px] font-bold text-slate-300">मुख्य घोषणा संदेश</label>
+              <input id="promoBlinkTextInput" type="text" placeholder="भव्य क्रिकेट टूर्नामेंट का जल्द शुभारंभ होने वाला है!" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-white focus:border-amber-400 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
         <div class="mt-4 flex justify-end">
           <button id="saveAllEventsBtn" type="button" class="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 px-6 py-2.5 text-xs font-extrabold text-white shadow hover:brightness-110">
             सभी सूचनाएँ व काउंटडाउन सेव करें
@@ -2436,6 +2549,12 @@
         resultText: ''
       },
       workerPhotos: {},
+      promoBlink: {
+        enabled: false,
+        badge: '🔥 जल्द शुरू!',
+        style: 'all',
+        text: 'भव्य क्रिकेट टूर्नामेंट का जल्द शुभारंभ होने वाला है!'
+      },
       inauguration: {
         enabled: false,
         title: 'भव्य उद्घाटन समारोह',
@@ -2811,11 +2930,41 @@
     function setup3DTilt() { /* 3D tilt disabled for flat clean layout */ }
 
     // ==================== RENDER FUNCTIONS ====================
+    
+    function renderPromoBlinkBanner() {
+      const pb = (state && state.promoBlink) ? state.promoBlink : { enabled: false, badge: '🔥 जल्द शुरू!', text: 'भव्य क्रिकेट टूर्नामेंट का जल्द शुभारंभ होने वाला है!' };
+      const banner = document.getElementById('promoBlinkBanner');
+      const badgeEl = document.getElementById('promoBlinkBadge');
+      const textEl = document.getElementById('promoBlinkText');
+      const styleMode = ['all', 'marquee', 'wobble', 'blink'].includes(pb.style) ? pb.style : 'all';
+      if (banner) {
+        banner.classList.remove('promo-mode-all', 'promo-mode-marquee', 'promo-mode-wobble', 'promo-mode-blink');
+        if (pb.enabled) {
+          banner.classList.remove('hidden');
+          banner.classList.add('flex', 'promo-mode-' + styleMode);
+          if (badgeEl) badgeEl.textContent = pb.badge || '🔥 जल्द शुरू!';
+          if (textEl) textEl.textContent = pb.text || 'भव्य क्रिकेट टूर्नामेंट का जल्द शुभारंभ होने वाला है!';
+        } else {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        }
+      }
+      const chk = document.getElementById('promoBlinkEnabled');
+      const bIn = document.getElementById('promoBlinkBadgeInput');
+      const sIn = document.getElementById('promoBlinkStyleSelect');
+      const tIn = document.getElementById('promoBlinkTextInput');
+      if (chk && document.activeElement !== chk) chk.checked = Boolean(pb.enabled);
+      if (bIn && document.activeElement !== bIn) bIn.value = pb.badge || '🔥 जल्द शुरू!';
+      if (sIn && document.activeElement !== sIn) sIn.value = styleMode;
+      if (tIn && document.activeElement !== tIn) tIn.value = pb.text || 'भव्य क्रिकेट टूर्नामेंट का जल्द शुभारंभ होने वाला है!';
+    }
+
     function renderAll() {
       [renderHero, renderScoreboard, renderTeams, renderPointsTable, renderMembers, renderBracket, renderShareForm, populateCountdownAdminForm, updateCountdownDisplays, renderPrizesAndGallery, renderAbout].forEach(fn => {
         try { fn(); } catch (err) { console.error('Render error in ' + fn.name, err); }
       });
       try { renderHomeDashboard(); } catch (err) { console.error(err); }
+      try { renderPromoBlinkBanner(); } catch (err) { console.error(err); }
       if (window.lucide) {
         try { window.lucide.createIcons(); } catch (err) {}
       }
@@ -5072,6 +5221,13 @@
         openInaugPopup(true, 'closing');
       });
       document.getElementById('saveAllEventsBtn').addEventListener('click', () => {
+        state.promoBlink = {
+          enabled: Boolean(document.getElementById('promoBlinkEnabled')?.checked),
+          badge: (document.getElementById('promoBlinkBadgeInput')?.value || '').trim() || '🔥 जल्द शुरू!',
+          style: document.getElementById('promoBlinkStyleSelect')?.value || 'all',
+          text: (document.getElementById('promoBlinkTextInput')?.value || '').trim() || 'भव्य क्रिकेट टूर्नामेंट का जल्द शुभारंभ होने वाला है!'
+        };
+        renderPromoBlinkBanner();
         syncFormToState();
         inaugDismissedThisSession = false;
         saveState();
