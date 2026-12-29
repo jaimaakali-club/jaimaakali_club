@@ -363,6 +363,10 @@
     body.viewer-mode [data-del-history] {
       display: none !important;
     }
+    body.on-about-tab #publicAboutSection { display: none !important; }
+    body.viewer-mode #viewerTabsBarWrap {
+      display: flex !important;
+    }
     body.viewer-mode #viewerPublicTabs {
       display: flex !important;
     }
@@ -392,74 +396,7 @@
       }
     }
 
-    /* Public Tabs Cricket Bat & Ball Side Animations */
-    @keyframes batSwing {
-      0%, 100% { transform: rotate(-28deg); }
-      45% { transform: rotate(18deg); }
-      55% { transform: rotate(22deg); }
-    }
-    @keyframes ballFly {
-      0% { transform: translateX(-28px) translateY(6px) rotate(0deg) scale(0.92); opacity: 0.45; }
-      50% { transform: translateX(0px) translateY(-6px) rotate(180deg) scale(1.08); opacity: 1; }
-      100% { transform: translateX(28px) translateY(4px) rotate(360deg) scale(0.92); opacity: 0.45; }
-    }
-    @keyframes streakPulse {
-      0%, 100% { opacity: 0.25; transform: scaleX(0.8); }
-      50% { opacity: 0.85; transform: scaleX(1.1); }
-    }
-    .anim-bat-swing {
-      transform-origin: 20% 85%;
-      animation: batSwing 2.4s ease-in-out infinite;
-    }
-    .anim-ball-fly {
-      animation: ballFly 2.2s ease-in-out infinite;
-    }
-    .anim-streak {
-      animation: streakPulse 2.2s ease-in-out infinite;
-    }
-
-    @keyframes cricketerSwing {
-      0%, 100% { transform: rotate(-22deg); }
-      35% { transform: rotate(28deg); }
-      45% { transform: rotate(34deg); }
-      75% { transform: rotate(-18deg); }
-    }
-    @keyframes hitBallLaunch {
-      0%, 24% { transform: translate(0px, 0px) scale(0.8); opacity: 0; }
-      34% { transform: translate(2px, 0px) scale(1.12); opacity: 1; }
-      55% { transform: translate(78px, -22px) scale(1.0); opacity: 1; }
-      82% { transform: translate(152px, -6px) scale(0.85); opacity: 0.9; }
-      100% { transform: translate(178px, 6px) scale(0.35); opacity: 0; }
-    }
-    @keyframes shotTrailFade {
-      0%, 30% { stroke-dashoffset: 185; opacity: 0; }
-      45% { opacity: 0.7; }
-      80% { stroke-dashoffset: 0; opacity: 0.55; }
-      100% { stroke-dashoffset: 0; opacity: 0; }
-    }
-    .anim-shot-trail {
-      stroke-dasharray: 185;
-      animation: shotTrailFade 2.2s ease-out infinite;
-    }
-    @keyframes impactSpark {
-      0%, 30%, 52%, 100% { transform: scale(0); opacity: 0; }
-      37% { transform: scale(1.3); opacity: 1; }
-    }
-    .anim-cricketer-bat {
-      transform-origin: 24px 28px;
-      animation: cricketerSwing 2.2s ease-in-out infinite;
-    }
-    .anim-hit-ball {
-      animation: hitBallLaunch 2.2s ease-out infinite;
-    }
-    .anim-impact {
-      transform-origin: 34px 30px;
-      animation: impactSpark 2.2s ease-out infinite;
-    }
-
-    body.viewer-mode #viewerTabsBarWrap {
-      display: flex !important;
-    }
+    
 
     /* ===== PREMIUM STADIUM GRAPHICS & LIGHTING ENHANCEMENTS ===== */
     body::before,
@@ -1189,68 +1126,42 @@
   <!-- Main Dashboard Shell -->
   <div class="mx-auto max-w-[1380px] px-3 pb-16 pt-4 sm:px-5">
     <!-- Viewer-Only Unified Bar: LEFT Tabs | CENTER Wide Batsman Shot Animation | RIGHT Refresh & Admin Login -->
-    <div id="viewerTabsBarWrap" class="mb-5 hidden w-full flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/25 bg-slate-900/75 px-3 py-2.5 backdrop-blur lg:flex-nowrap">
-      <!-- LEFT: All 4 Public Navigation Tabs -->
-      <nav id="viewerPublicTabs" class="no-scrollbar flex flex-wrap items-center justify-start gap-2 sm:gap-2.5">
-        <button type="button" data-viewer-tab="home" class="viewer-tab-btn active flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-600/30 px-4 py-2.5 text-sm font-extrabold text-white transition hover:scale-[1.03]">
+    <div id="viewerTabsBarWrap" class="relative mb-5 hidden w-full items-center justify-between gap-2 overflow-hidden rounded-2xl border border-emerald-400/25 bg-slate-900/80 px-3 py-2 backdrop-blur lg:flex-nowrap flex-wrap">
+      <!-- Admin-Controlled Background Photo Layer for Top Navigation Bar (No Animation) -->
+      <div id="navBarPhotoLayer" class="pointer-events-none absolute inset-0 hidden bg-cover bg-center"></div>
+      <div id="navBarPhotoOverlay" class="pointer-events-none absolute inset-0 hidden bg-slate-950/65"></div>
+
+      <!-- LEFT: All 6 Public Navigation Tabs (Straight & Uniform) -->
+      <nav id="viewerPublicTabs" class="no-scrollbar relative z-10 flex flex-wrap items-center justify-start gap-1.5 sm:gap-2">
+        <button type="button" data-viewer-tab="home" class="viewer-tab-btn active inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-400/50 bg-emerald-600/30 px-3.5 py-2 text-xs sm:text-[13px] font-extrabold text-white transition-colors hover:border-emerald-300">
           🏠 होम पेज
         </button>
-        <button type="button" data-viewer-tab="scoreboard" class="viewer-tab-btn flex shrink-0 items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm font-bold text-slate-100 transition hover:scale-[1.03] hover:border-amber-400/70">
-          <i data-lucide="activity" class="h-4 w-4"></i> लाइव स्कोर
+        <button type="button" data-viewer-tab="scoreboard" class="viewer-tab-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs sm:text-[13px] font-bold text-slate-100 transition-colors hover:border-amber-400/70 hover:text-amber-200">
+          <i data-lucide="activity" class="h-3.5 w-3.5"></i> लाइव स्कोर
         </button>
-        <button type="button" data-viewer-tab="teams" class="viewer-tab-btn flex shrink-0 items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm font-bold text-slate-100 transition hover:scale-[1.03] hover:border-amber-400/70">
-          <i data-lucide="users" class="h-4 w-4"></i> टीमें व अंक तालिका
+        <button type="button" data-viewer-tab="teams" class="viewer-tab-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs sm:text-[13px] font-bold text-slate-100 transition-colors hover:border-amber-400/70 hover:text-amber-200">
+          <i data-lucide="users" class="h-3.5 w-3.5"></i> टीमें व अंक तालिका
         </button>
-        <button type="button" data-viewer-tab="bracket" class="viewer-tab-btn flex shrink-0 items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm font-bold text-slate-100 transition hover:scale-[1.03] hover:border-amber-400/70">
-          <i data-lucide="git-branch" class="h-4 w-4"></i> टूर्नामेंट जीत-हार
+        <button type="button" data-viewer-tab="bracket" class="viewer-tab-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs sm:text-[13px] font-bold text-slate-100 transition-colors hover:border-amber-400/70 hover:text-amber-200">
+          <i data-lucide="git-branch" class="h-3.5 w-3.5"></i> टूर्नामेंट जीत-हार
         </button>
-        <button type="button" data-viewer-tab="members" class="viewer-tab-btn flex shrink-0 items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm font-bold text-slate-100 transition hover:scale-[1.03] hover:border-amber-400/70">
-          <i data-lucide="award" class="h-4 w-4"></i> समिति व कार्यकर्ता
+        <button type="button" data-viewer-tab="members" class="viewer-tab-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs sm:text-[13px] font-bold text-slate-100 transition-colors hover:border-amber-400/70 hover:text-amber-200">
+          <i data-lucide="award" class="h-3.5 w-3.5"></i> समिति व कार्यकर्ता
+        </button>
+        <button type="button" data-viewer-tab="about" class="viewer-tab-btn inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-xs sm:text-[13px] font-bold text-slate-100 transition-colors hover:border-amber-400/70 hover:text-amber-200">
+          <i data-lucide="map-pin" class="h-3.5 w-3.5"></i> हमारे बारे में
         </button>
       </nav>
 
-      <!-- CENTER: Wide Animated Cricketer Hitting Ball Long Distance -->
-      <div class="hidden min-w-[190px] flex-1 items-center justify-center overflow-hidden px-2 xl:flex" aria-hidden="true">
-        <svg viewBox="0 0 225 52" class="h-11 w-full max-w-[235px] overflow-visible drop-shadow-[0_0_10px_rgba(251,191,36,0.45)]">
-          <!-- Dotted Arc Trajectory -->
-          <path class="anim-shot-trail" d="M 38,28 Q 116,-14 214,34" fill="none" stroke="#fde047" stroke-width="1.6" stroke-linecap="round" />
-          <!-- Ground Line -->
-          <line x1="2" y1="46" x2="222" y2="46" stroke="rgba(110,231,183,0.22)" stroke-width="1.2" />
-          <!-- Stumps -->
-          <line x1="7" y1="22" x2="7" y2="46" stroke="#fde047" stroke-width="2" stroke-linecap="round" />
-          <line x1="11" y1="22" x2="11" y2="46" stroke="#fde047" stroke-width="2" stroke-linecap="round" />
-          <line x1="6" y1="21" x2="12" y2="21" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
-          <!-- Batsman Head & Helmet -->
-          <circle cx="23" cy="11" r="5" fill="#fbbf24" />
-          <path d="M 25,10 L 31,11" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round" />
-          <!-- Batsman Torso -->
-          <line x1="23" y1="16" x2="22" y2="31" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" />
-          <!-- Batsman Legs -->
-          <path d="M 22,30 L 16,44 M 22,30 L 30,44" stroke="#f59e0b" stroke-width="3.6" stroke-linecap="round" />
-          <!-- Swinging Arms & Bat -->
-          <g class="anim-cricketer-bat">
-            <line x1="23" y1="21" x2="32" y2="27" stroke="#fde047" stroke-width="3" stroke-linecap="round" />
-            <line x1="32" y1="27" x2="40" y2="22" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round" />
-            <rect x="37" y="13" width="6.5" height="17" rx="2" transform="rotate(52 40 22)" fill="#fbbf24" stroke="#fef08a" stroke-width="1" />
-          </g>
-          <!-- Impact Starburst -->
-          <circle class="anim-impact" cx="38" cy="28" r="5.5" fill="#fef08a" />
-          <!-- Ball Flying Far Across -->
-          <g class="anim-hit-ball">
-            <circle cx="38" cy="28" r="4.8" fill="#ef4444" stroke="#fecaca" stroke-width="1.1" />
-          </g>
-        </svg>
-      </div>
-
-      <!-- RIGHT: Live Refresh & Admin Login Buttons -->
-      <div class="flex shrink-0 items-center gap-2 pr-1">
-        <button id="viewerRefreshBtn" type="button" class="inline-flex items-center gap-1 rounded-full border border-sky-400/50 bg-sky-500/15 px-3 py-2 text-xs font-bold text-sky-200 transition hover:bg-sky-500/25">
+      <!-- RIGHT: Live Refresh & Login Buttons -->
+      <div class="relative z-10 flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <button id="viewerRefreshBtn" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-sky-400/50 bg-sky-500/15 px-3 py-2 text-xs font-bold text-sky-200 transition-colors hover:bg-sky-500/25">
           <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i> <span class="hidden sm:inline">लाइव</span> रिफ्रेश
         </button>
-        <button id="viewerScorerLoginBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/50 bg-amber-500/15 px-3 py-2 text-xs font-extrabold text-amber-200 transition hover:bg-amber-500/30">
+        <button id="viewerScorerLoginBtn" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-amber-400/50 bg-amber-500/15 px-3 py-2 text-xs font-extrabold text-amber-200 transition-colors hover:bg-amber-500/30">
           🏏 <span id="viewerScorerBtnLabel">स्कोरर लॉगिन</span>
         </button>
-        <button id="viewerAdminLoginBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-500/20 px-3.5 py-2 text-xs font-extrabold text-emerald-100 transition hover:bg-emerald-500/35">
+        <button id="viewerAdminLoginBtn" type="button" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-emerald-400/50 bg-emerald-500/20 px-3 py-2 text-xs font-extrabold text-emerald-100 transition-colors hover:bg-emerald-500/35">
           <i data-lucide="shield-check" class="h-3.5 w-3.5"></i> एडमिन लॉगिन
         </button>
       </div>
@@ -1394,26 +1305,26 @@
           </div>
 
           <!-- Center: 3D Embossed Club Title & Location -->
-          <div class="layer-z-3 flex-1 text-center">
-            <div class="ribbon-3d mb-3 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-extrabold text-amber-100">
-              <span id="heroSportEmojiDisplay">🏏</span>
-              <span id="heroSubtitleDisplay">भव्य क्रिकेट टूर्नामेंट • लाइव स्कोरबोर्ड पोर्टल</span>
-              <span>🏆</span>
-            </div>
-
-            <div class="overflow-visible"><h1 id="heroTitleDisplay" class="title-3d text-2xl font-black sm:text-3xl lg:text-[2.05rem] xl:text-[2.4rem]">
+          <div class="layer-z-3 flex flex-1 flex-col items-center justify-center px-2 text-center">
+            <div class="overflow-visible"><h1 id="heroTitleDisplay" class="title-3d text-3xl font-black tracking-wide sm:text-4xl lg:text-[2.95rem] xl:text-[3.35rem]">
               जय मां काली स्पोर्टिंग क्लब
             </h1></div>
 
-            <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
-              <div class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/55 bg-blue-950/90 px-4 py-1 text-xs font-extrabold text-amber-200 shadow-lg sm:text-sm">
+            <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2.5">
+              <div class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/60 bg-blue-950/90 px-4 py-1.5 text-xs font-extrabold text-amber-200 shadow-lg sm:text-sm">
                 <i data-lucide="map-pin" class="h-4 w-4 text-amber-400"></i>
                 <span id="heroLocationDisplay">सिसौडा - गाजीपुर</span>
               </div>
-              <button id="heroOrganizerBadge" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-950/70 px-3 py-1 text-xs font-bold text-emerald-300 hover:border-amber-400">
+              <button id="heroOrganizerBadge" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/45 bg-emerald-950/75 px-3.5 py-1.5 text-xs font-bold text-emerald-300 transition-colors hover:border-amber-400 sm:text-sm">
                 <span id="heroOrganizerText">व्यवस्थापक: समस्त ग्रामवासी सिसौडा</span>
                 <i data-lucide="pencil" class="admin-only h-3 w-3 text-amber-300"></i>
               </button>
+            </div>
+
+            <div class="ribbon-3d mt-3 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-extrabold text-amber-100 sm:text-[13px]">
+              <span id="heroSportEmojiDisplay">🏏</span>
+              <span id="heroSubtitleDisplay">भव्य क्रिकेट टूर्नामेंट • लाइव स्कोरबोर्ड पोर्टल</span>
+              <span>🏆</span>
             </div>
           </div>
 
@@ -1940,6 +1851,19 @@
       </div>
     </section>
 
+    <!-- ==================== TAB: ABOUT / हमारे बारे में ==================== -->
+    <section id="tab-about" class="hidden space-y-5">
+      <div class="glass-panel rounded-3xl border border-emerald-400/40 p-5 sm:p-7">
+        <div class="mb-5 flex flex-col items-center text-center">
+          <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/50 bg-gradient-to-r from-emerald-800/80 via-teal-700/70 to-emerald-800/80 px-5 py-1.5 text-sm font-black text-emerald-100 shadow">
+            ℹ️ हमारे बारे में व संपर्क (About)
+          </span>
+          <h2 id="tabAboutClubName" class="mt-3 text-xl font-black text-amber-300 sm:text-2xl">जय मां काली स्पोर्टिंग क्लब</h2>
+        </div>
+        <div id="tabAboutContent" class="mx-auto max-w-3xl space-y-4 text-center"></div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 4: UPDATE, BACKUP & SHARE LINK ==================== -->
     <section id="tab-share" class="hidden space-y-5">
       <!-- Multi-Sport Mode Switcher (Admin Only — changes entire main page instantly!) -->
@@ -2442,7 +2366,8 @@
         scorerUsername: '',
         scorerPin: '1111',
         sport: 'cricket',
-        heroBgPhoto: ''
+        heroBgPhoto: '',
+        navBarPhoto: ''
       },
       prizes: [],
       gallery: [],
@@ -2607,11 +2532,12 @@
         // Viewer lands on MAIN DASHBOARD ('home') showing full Hero + All 7 Officers + All 24 Workers + Live Previews + Prizes + Gallery + About!
         // Dedicated Scorer lands directly on clean Live Scoreboard!
         const defaultTab = isScorer ? 'scoreboard' : 'home';
-        ['home', 'scoreboard', 'teams', 'bracket', 'members', 'share'].forEach(t => {
+        ['home', 'scoreboard', 'teams', 'bracket', 'members', 'about', 'share'].forEach(t => {
           const sec = document.getElementById(`tab-${t}`);
           if (sec) sec.classList.toggle('hidden', t !== defaultTab);
         });
         document.body.classList.toggle('on-scoreboard-tab', defaultTab === 'scoreboard');
+        document.body.classList.toggle('on-about-tab', defaultTab === 'about');
         document.querySelectorAll('.viewer-tab-btn').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-viewer-tab') === defaultTab);
         });
@@ -2910,6 +2836,20 @@
           bgOverlay.classList.add('hidden');
         }
       }
+      // Apply Admin-controlled Top Navigation Bar Photo (no animation)
+      const navLayer = document.getElementById('navBarPhotoLayer');
+      const navOverlay = document.getElementById('navBarPhotoOverlay');
+      if (navLayer && navOverlay) {
+        if (state.club.navBarPhoto && state.club.navBarPhoto.startsWith('data:image/')) {
+          navLayer.style.backgroundImage = `url("${state.club.navBarPhoto}")`;
+          navLayer.classList.remove('hidden');
+          navOverlay.classList.remove('hidden');
+        } else {
+          navLayer.style.backgroundImage = '';
+          navLayer.classList.add('hidden');
+          navOverlay.classList.add('hidden');
+        }
+      }
       const lImg = document.getElementById('heroLeftLogoImg');
       const rImg = document.getElementById('heroRightLogoImg');
       if (lImg) {
@@ -3120,6 +3060,25 @@
               <button type="button" data-del-history="${idx}" class="rounded-lg p-1.5 text-slate-400 hover:bg-red-900/40 hover:text-red-300" title="हटाएं">
               <i data-lucide="trash-2" class="h-4 w-4"></i>
               </button>
+            </div>
+          </div>
+
+          <!-- Top Navigation Bar Photo (Admin Only) -->
+          <div class="rounded-xl border border-emerald-400/35 bg-slate-950/60 p-3 space-y-2 mt-3">
+            <div class="text-xs font-extrabold text-emerald-300">ऊपरी नेविगेशन बार (होम पेज, लाइव स्कोर, टीमें...) के पीछे फ़ोटो</div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div id="editNavBarPhotoPreviewWrap" class="hidden h-11 w-36 overflow-hidden rounded-lg border border-amber-400/50 bg-slate-900">
+                <img id="editNavBarPhotoPreview" alt="नेविगेशन बार फ़ोटो प्रीव्यू" class="h-full w-full object-cover" />
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <label class="cursor-pointer rounded-lg border border-emerald-400/50 bg-emerald-500/20 px-3 py-1.5 text-xs font-bold text-emerald-200 hover:bg-emerald-500/35">
+                  🖼️ बार फ़ोटो लगाएं
+                  <input id="navBarPhotoFileInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="clearNavBarPhotoBtn" type="button" class="rounded-lg border border-rose-400/40 bg-rose-500/15 px-3 py-1.5 text-xs font-bold text-rose-200 hover:bg-rose-500/30">
+                  हटाएं
+                </button>
+              </div>
             </div>
           </div>
         `).join('');
@@ -3402,6 +3361,16 @@
           bgWrap.classList.remove('hidden');
         } else {
           bgWrap.classList.add('hidden');
+        }
+      }
+      const navPrevWrap = document.getElementById('editNavBarPhotoPreviewWrap');
+      const navPrevImg = document.getElementById('editNavBarPhotoPreview');
+      if (navPrevWrap && navPrevImg) {
+        if (state.club.navBarPhoto && state.club.navBarPhoto.startsWith('data:image/')) {
+          navPrevImg.src = state.club.navBarPhoto;
+          navPrevWrap.classList.remove('hidden');
+        } else {
+          navPrevWrap.classList.add('hidden');
         }
       }
       renderPrizesAndGallery();
@@ -3687,7 +3656,7 @@
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           const target = btn.getAttribute('data-tab');
-          ['home', 'scoreboard', 'teams', 'bracket', 'members', 'share'].forEach(t => {
+          ['home', 'scoreboard', 'teams', 'bracket', 'members', 'about', 'share'].forEach(t => {
             document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== target);
           });
         });
@@ -4233,10 +4202,11 @@
           document.querySelectorAll('.viewer-tab-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           const target = btn.getAttribute('data-viewer-tab');
-          ['home', 'scoreboard', 'teams', 'bracket', 'members', 'share'].forEach(t => {
+          ['home', 'scoreboard', 'teams', 'bracket', 'members', 'about', 'share'].forEach(t => {
             document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== target);
           });
           document.body.classList.toggle('on-scoreboard-tab', target === 'scoreboard');
+          document.body.classList.toggle('on-about-tab', target === 'about');
         });
       });
 
@@ -4261,7 +4231,7 @@
           }
           if (val.trim().length > 0) {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === 'members'));
-            ['home', 'scoreboard', 'teams', 'bracket', 'members', 'share'].forEach(t => {
+            ['home', 'scoreboard', 'teams', 'bracket', 'members', 'about', 'share'].forEach(t => {
               document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== 'members');
             });
             if (window.lucide) window.lucide.createIcons();
@@ -4281,7 +4251,7 @@
           closeAdminModal();
           applyAdminModeUI();
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === 'scoreboard'));
-          ['home', 'scoreboard', 'teams', 'bracket', 'members', 'share'].forEach(t => {
+          ['home', 'scoreboard', 'teams', 'bracket', 'members', 'about', 'share'].forEach(t => {
             document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== 'scoreboard');
           });
           showToast('डैशबोर्ड खुल गया! अब आप स्कोर, टीमें और नाम एडिट कर सकते हैं।');
@@ -5215,6 +5185,31 @@
           showToast('बैकग्राउंड फ़ोटो हटा दिया गया।');
         });
       }
+      const navPhotoInput = document.getElementById('navBarPhotoFileInput');
+      if (navPhotoInput) {
+        navPhotoInput.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          compressImageFile(file, 1200, (dataUrl) => {
+            state.club.navBarPhoto = dataUrl;
+            saveState();
+            renderHero();
+            renderShareForm();
+            showToast('ऊपरी नेविगेशन बार का फ़ोटो लग गया!');
+          });
+          e.target.value = '';
+        });
+      }
+      const clearNavPhotoBtn = document.getElementById('clearNavBarPhotoBtn');
+      if (clearNavPhotoBtn) {
+        clearNavPhotoBtn.addEventListener('click', () => {
+          state.club.navBarPhoto = '';
+          saveState();
+          renderHero();
+          renderShareForm();
+          showToast('नेविगेशन बार का फ़ोटो हटा दिया गया।');
+        });
+      }
 
       // Add Prize
       const prizeForm = document.getElementById('addPrizeForm');
@@ -5325,9 +5320,14 @@
 
       const sec = document.getElementById('publicAboutSection');
       const box = document.getElementById('publicAboutContent');
-      if (!sec || !box) return;
-
+      const tabBox = document.getElementById('tabAboutContent');
+      const tabTitle = document.getElementById('tabAboutClubName');
+      if (tabTitle) tabTitle.textContent = (state.club && state.club.title) ? state.club.title : 'जय मां काली स्पोर्टिंग क्लब';
       const hasAny = Boolean(a.description || a.address || a.phone || a.whatsapp || a.facebook || a.other);
+      if (tabBox && !hasAny) {
+        tabBox.innerHTML = `<p class="text-sm font-semibold text-slate-300">${escapeHtml((state.club && state.club.title) || 'जय मां काली स्पोर्टिंग क्लब')} — ${escapeHtml((state.club && state.club.location) || 'सिसौडा, गाजीपुर')}।</p><p class="text-xs text-slate-400">विस्तृत जानकारी और संपर्क नंबर एडमिन पैनल से जल्द जोड़े जाएंगे।</p>`;
+      }
+      if (!sec || !box) return;
       if (!hasAny) {
         sec.classList.add('hidden');
         return;
@@ -5356,6 +5356,7 @@
         ${actions.length ? `<div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">${actions.join('')}</div>` : ''}
         ${a.other ? `<div class="pt-1 text-xs font-semibold text-slate-300">${escapeHtml(a.other)}</div>` : ''}
       `;
+      if (tabBox) tabBox.innerHTML = box.innerHTML;
     }
 
     function wireAboutEvents() {
@@ -5462,13 +5463,14 @@
         const jumpBtn = e.target.closest('[data-jump-tab]');
         if (jumpBtn) {
           const targetTab = jumpBtn.getAttribute('data-jump-tab');
-          ['home', 'scoreboard', 'teams', 'bracket', 'members', 'share'].forEach(t => {
+          ['home', 'scoreboard', 'teams', 'bracket', 'members', 'about', 'share'].forEach(t => {
             const sec = document.getElementById(`tab-${t}`);
             if (sec) sec.classList.toggle('hidden', t !== targetTab);
           });
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === targetTab));
           document.querySelectorAll('.viewer-tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-viewer-tab') === targetTab));
           document.body.classList.toggle('on-scoreboard-tab', targetTab === 'scoreboard');
+          document.body.classList.toggle('on-about-tab', targetTab === 'about');
           const targetSec = document.getElementById(`tab-${targetTab}`);
           if (targetSec && targetSec.scrollIntoView) targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
