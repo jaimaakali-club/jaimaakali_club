@@ -5220,19 +5220,69 @@
         syncFormToState();
         openInaugPopup(true, 'closing');
       });
-      document.getElementById('saveAllEventsBtn').addEventListener('click', () => {
+      const syncAndSavePromoBlink = (showMsg = false) => {
         state.promoBlink = {
           enabled: Boolean(document.getElementById('promoBlinkEnabled')?.checked),
           badge: (document.getElementById('promoBlinkBadgeInput')?.value || '').trim() || '🔥 जल्द शुरू!',
           style: document.getElementById('promoBlinkStyleSelect')?.value || 'all',
           text: (document.getElementById('promoBlinkTextInput')?.value || '').trim() || 'भव्य क्रिकेट टूर्नामेंट का जल्द शुभारंभ होने वाला है!'
         };
+        state.updatedAt = Date.now();
+        lastCloudTimestamp = state.updatedAt;
         renderPromoBlinkBanner();
+        saveState();
+        if (typeof pushStateToCloud === 'function' && getFirebaseUrl() && isAdmin) {
+          clearTimeout(cloudPushTimer);
+          pushStateToCloud();
+        }
+        if (showMsg) {
+          showToast(state.promoBlink.enabled ? '✨ घोषणा पट्टी चालू व सेव हो गई!' : 'घोषणा पट्टी बंद व सेव हो गई।');
+        }
+      };
+
+      const pbChk = document.getElementById('promoBlinkEnabled');
+      const pbStyle = document.getElementById('promoBlinkStyleSelect');
+      const pbBadge = document.getElementById('promoBlinkBadgeInput');
+      const pbText = document.getElementById('promoBlinkTextInput');
+      if (pbChk) pbChk.addEventListener('change', () => syncAndSavePromoBlink(true));
+      if (pbStyle) pbStyle.addEventListener('change', () => syncAndSavePromoBlink(true));
+      if (pbBadge) pbBadge.addEventListener('change', () => syncAndSavePromoBlink(true));
+      if (pbText) pbText.addEventListener('change', () => syncAndSavePromoBlink(true));
+
+      const autoSaveEventsNow = (label) => {
         syncFormToState();
+        state.updatedAt = Date.now();
+        lastCloudTimestamp = state.updatedAt;
         inaugDismissedThisSession = false;
         saveState();
+        if (typeof pushStateToCloud === 'function' && getFirebaseUrl() && isAdmin) {
+          clearTimeout(cloudPushTimer);
+          pushStateToCloud();
+        }
         updateCountdownDisplays();
-        showToast('उद्घाटन, समापन व अगला मैच काउंटडाउन सेव हो गया!');
+        if (label) showToast(label);
+      };
+
+      const inaugChk = document.getElementById('inaugEnabledInput');
+      const closingChk = document.getElementById('closingEnabledInput');
+      const nextMatchChk = document.getElementById('nextMatchEnabledInput');
+      if (inaugChk) inaugChk.addEventListener('change', () => autoSaveEventsNow(inaugChk.checked ? '✅ उद्घाटन पॉपअप चालू व सेव हो गया!' : 'उद्घाटन पॉपअप बंद व सेव हो गया।'));
+      if (closingChk) closingChk.addEventListener('change', () => autoSaveEventsNow(closingChk.checked ? '✅ समापन पॉपअप चालू व सेव हो गया!' : 'समापन पॉपअप बंद व सेव हो गया।'));
+      if (nextMatchChk) nextMatchChk.addEventListener('change', () => autoSaveEventsNow(nextMatchChk.checked ? '✅ अगला मैच काउंटडाउन चालू व सेव हो गया!' : 'अगला मैच काउंटडाउन बंद व सेव हो गया।'));
+
+      document.getElementById('saveAllEventsBtn').addEventListener('click', () => {
+        syncAndSavePromoBlink(false);
+        syncFormToState();
+        state.updatedAt = Date.now();
+        lastCloudTimestamp = state.updatedAt;
+        inaugDismissedThisSession = false;
+        saveState();
+        if (typeof pushStateToCloud === 'function' && getFirebaseUrl() && isAdmin) {
+          clearTimeout(cloudPushTimer);
+          pushStateToCloud();
+        }
+        updateCountdownDisplays();
+        showToast('उद्घाटन, समापन, घोषणा पट्टी व काउंटडाउन सेव हो गया!');
       });
 
       if (countdownIntervalId) clearInterval(countdownIntervalId);
