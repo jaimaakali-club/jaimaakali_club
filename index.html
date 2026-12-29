@@ -278,7 +278,11 @@
     body.viewer-mode .bracket-match-card {
       cursor: default !important;
     }
-    body.on-scoreboard-tab .hero-committee-only {
+    body.on-scoreboard-tab .hero-committee-only,
+    body.hide-hero-committee .hero-committee-only {
+      display: none !important;
+    }
+    body.hide-hero-live-stats .hero-live-stats-strip {
       display: none !important;
     }
     body.viewer-mode:not(.scorer-mode) .scorer-control {
@@ -778,6 +782,489 @@
       animation: promoMarquee 11s linear infinite;
     }
 
+  
+    /* ===== MATTE SLATE 3D STUDIO THEME ===== */
+    /* Inspired by soft soothing slate-charcoal tactile 3D dashboard UI */
+    body {
+      background-color: #2c373f !important;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(226, 232, 240, 0.14) 0%, transparent 65%),
+        linear-gradient(180deg, #35434c 0%, #2c373f 50%, #232c33 100%) !important;
+      background-attachment: fixed !important;
+      color: #e6edf2 !important;
+    }
+
+    /* Sleek Elevated Top Bar (matches rounded dark capsule in screenshots) */
+    #viewerTabsBarWrap {
+      background: linear-gradient(180deg, #36444e 0%, #28333b 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-top-color: rgba(255, 255, 255, 0.22) !important;
+      border-radius: 18px !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.28),
+        0 10px 26px rgba(0, 0, 0, 0.38) !important;
+    }
+    .viewer-tab-btn {
+      background: linear-gradient(180deg, rgba(64, 79, 90, 0.72) 0%, rgba(44, 55, 64, 0.85) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.11) !important;
+      color: #dbe4eb !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 3px 8px rgba(0, 0, 0, 0.26) !important;
+    }
+    .viewer-tab-btn:hover {
+      border-color: rgba(243, 224, 194, 0.45) !important;
+      color: #fff8eb !important;
+    }
+    /* Active Tab Pill — Soothing Warm Cream / Champagne Raised 3D Pill (like sidebar screenshot!) */
+    .viewer-tab-btn.active {
+      background: linear-gradient(180deg, #f3e2c7 0%, #dfc298 100%) !important;
+      border-color: rgba(255, 248, 232, 0.90) !important;
+      color: #18222a !important;
+      font-weight: 900 !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.80),
+        inset 0 -2px 0 rgba(120, 90, 48, 0.30),
+        0 6px 14px rgba(0, 0, 0, 0.34) !important;
+    }
+
+    /* Soft Soothing 3D Admin Sidebar with Cream Active Pill */
+    #adminSidebar {
+      background: linear-gradient(180deg, #37454f 0%, #2a353d 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-top-color: rgba(255, 255, 255, 0.22) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 18px 40px rgba(0, 0, 0, 0.42) !important;
+    }
+    #adminSidebar .sidebar-nav-btn {
+      margin-bottom: 3px;
+      border-radius: 12px !important;
+      color: #cbd5df !important;
+      border: 1px solid transparent !important;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    #adminSidebar .sidebar-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.06) !important;
+      color: #f8fafc !important;
+    }
+    #adminSidebar .sidebar-nav-btn.active {
+      background: linear-gradient(180deg, #f3e2c7 0%, #dfc298 100%) !important;
+      border-color: rgba(255, 248, 232, 0.90) !important;
+      color: #18222a !important;
+      font-weight: 900 !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.80),
+        inset 0 -2px 0 rgba(120, 90, 48, 0.28),
+        0 6px 14px rgba(0, 0, 0, 0.30) !important;
+    }
+    #adminSidebar .sidebar-nav-btn.active svg {
+      color: #18222a !important;
+    }
+
+    /* Soft Tactile Hero Stage */
+    #banner3DCard {
+      background:
+        radial-gradient(ellipse 65% 55% at 50% -10%, rgba(255, 248, 232, 0.18) 0%, rgba(214, 224, 232, 0.05) 45%, transparent 74%),
+        linear-gradient(180deg, #3c4b55 0%, #303d46 58%, #263038 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      border-top-color: rgba(255, 255, 255, 0.24) !important;
+      border-bottom-color: rgba(0, 0, 0, 0.45) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.20),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.22),
+        0 18px 42px rgba(0, 0, 0, 0.42) !important;
+    }
+    #banner3DCard::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 40%);
+    }
+
+    /* Clean Soft-Gold 3D Club Title (eye-friendly, crisp dark lift) */
+    #heroTitleDisplay.title-3d {
+      background: linear-gradient(180deg, #fff5dc 0%, #f1ca78 52%, #d29732 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.58)) !important;
+    }
+
+    /* Warm Cream Embossed Pills (Location & Organizer) */
+    #banner3DCard .rounded-full.bg-blue-950\/90,
+    #heroOrganizerBadge {
+      background: linear-gradient(180deg, #f3e2c7 0%, #dcc098 100%) !important;
+      border: 1px solid rgba(255, 248, 232, 0.85) !important;
+      color: #18222a !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.78),
+        inset 0 -2px 0 rgba(120, 90, 48, 0.28),
+        0 6px 16px rgba(0, 0, 0, 0.34) !important;
+    }
+    #heroLocationDisplay, #heroOrganizerText,
+    #heroOrganizerBadge span,
+    #banner3DCard .rounded-full.bg-blue-950\/90 svg {
+      color: #18222a !important;
+      font-weight: 800 !important;
+    }
+
+    /* Soft Elevated Circular Medallion Logos */
+    #banner3DCard .rounded-full.overflow-hidden {
+      box-shadow:
+        0 16px 32px rgba(0, 0, 0, 0.48),
+        0 0 0 3px rgba(241, 202, 120, 0.72),
+        inset 0 2px 6px rgba(255, 255, 255, 0.28) !important;
+    }
+
+    /* Calm Soothing Tactile 3D Cards (.glass-panel — matches Admin Overview screenshots!) */
+    .glass-panel:not([data-view-officer]) {
+      background: linear-gradient(180deg, #3b4953 0%, #2f3b44 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-top-color: rgba(255, 255, 255, 0.22) !important;
+      border-bottom-color: rgba(0, 0, 0, 0.42) !important;
+      border-radius: 20px !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.24),
+        0 12px 28px rgba(0, 0, 0, 0.36),
+        0 3px 8px rgba(0, 0, 0, 0.24) !important;
+    }
+
+    /* Raised Soft-Slate 3D Officer Cards (संस्थापक, अध्यक्ष, आदि — soothing bevel, ZERO glare!) */
+    [data-view-officer] {
+      background: linear-gradient(175deg, #40505b 0%, #323f48 62%, #29343c 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+      border-top-color: rgba(255, 255, 255, 0.30) !important;
+      border-bottom-color: rgba(14, 20, 24, 0.72) !important;
+      border-radius: 18px !important;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.20),
+        inset 0 -3px 0 rgba(12, 18, 22, 0.46),
+        0 5px 0 #1f282e,
+        0 14px 28px rgba(0, 0, 0, 0.42) !important;
+      transform: translateY(0);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+    }
+    [data-view-officer]:hover {
+      transform: translateY(-3px) !important;
+      border-top-color: rgba(243, 224, 194, 0.65) !important;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.26),
+        inset 0 -3px 0 rgba(12, 18, 22, 0.46),
+        0 7px 0 #1f282e,
+        0 20px 36px rgba(0, 0, 0, 0.48) !important;
+    }
+    [data-view-officer]:active {
+      transform: translateY(2px) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 2px 0 #1f282e,
+        0 8px 18px rgba(0, 0, 0, 0.38) !important;
+    }
+
+    /* Soothing Matte Role Badge Pills */
+    [data-view-officer] .rounded-full[class*="bg-red-"],
+    [data-view-officer] span.inline-block.rounded-full {
+      background: linear-gradient(180deg, #d66060 0%, #9f3636 100%) !important;
+      border: 1px solid rgba(255, 225, 225, 0.35) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        inset 0 -2px 0 rgba(60, 12, 12, 0.42),
+        0 4px 10px rgba(0, 0, 0, 0.32) !important;
+    }
+
+    /* Embossed Rounded-Square 3D Icon Tiles */
+    .officer-3d-icon {
+      border-radius: 14px !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      color: #f8fafc !important;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.28),
+        0 8px 16px rgba(0, 0, 0, 0.36) !important;
+      transition: transform 0.18s ease !important;
+    }
+    .officer-3d-emerald { background: linear-gradient(160deg, #2fb389 0%, #1c7c5f 100%) !important; }
+    .officer-3d-teal    { background: linear-gradient(160deg, #32a397 0%, #1d6f67 100%) !important; }
+    .officer-3d-orange  { background: linear-gradient(160deg, #e08d4f 0%, #a95922 100%) !important; }
+    .officer-3d-blue    { background: linear-gradient(160deg, #4b94d4 0%, #2a6399 100%) !important; }
+
+    /* Calm Recessed Table & Inner Wells (matches Attendance Register screenshot!) */
+    #tab-teams table, #homePointsPreview table {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    #tab-teams tbody tr, #homePointsPreview tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.15s ease;
+    }
+    #tab-teams tbody tr:hover, #homePointsPreview tbody tr:hover {
+      background: rgba(255, 255, 255, 0.04) !important;
+    }
+    #homeLiveScorePreview {
+      background: rgba(24, 31, 37, 0.55) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.30) !important;
+    }
+
+    /* ===== ADMIN MODE HERO & SPACING FIX (NO OVERLAPPING / CROWDING) ===== */
+    @media (min-width: 1024px) {
+      body:not(.viewer-mode) #banner3DCard {
+        padding: 1.5rem 1.4rem !important;
+      }
+      body:not(.viewer-mode) #heroTitleDisplay.title-3d {
+        font-size: clamp(1.55rem, 2.3vw, 2.45rem) !important;
+        line-height: 1.38 !important;
+        padding-top: 0.25em !important;
+        padding-bottom: 0.1em !important;
+      }
+      body:not(.viewer-mode) #banner3DCard .h-36.w-36,
+      body:not(.viewer-mode) #banner3DCard .sm\:h-40.sm\:w-40,
+      body:not(.viewer-mode) #banner3DCard .lg\:h-44.lg\:w-44 {
+        width: 118px !important;
+        height: 118px !important;
+      }
+      body:not(.viewer-mode) #banner3DCard .flex.flex-col.items-center.justify-between {
+        gap: 1.25rem !important;
+      }
+      body:not(.viewer-mode) #heroOfficersGrid {
+        gap: 0.85rem !important;
+      }
+      body:not(.viewer-mode) [data-view-officer] {
+        padding: 0.75rem 0.85rem !important;
+      }
+    }
+    
+    /* ===== NEUTRAL GRAPHITE-CHARCOAL 3D SHADOW OVERRIDE (NO BLUE TINT!) ===== */
+    body {
+      background-color: #202225 !important;
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(255, 250, 240, 0.11) 0%, transparent 65%),
+        linear-gradient(180deg, #2c2f33 0%, #232528 52%, #191b1d 100%) !important;
+    }
+
+    #viewerTabsBarWrap,
+    #adminSidebar {
+      background: linear-gradient(180deg, #323539 0%, #232528 100%) !important;
+      border-color: rgba(255, 255, 255, 0.11) !important;
+      border-top-color: rgba(255, 255, 255, 0.22) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+        0 14px 32px rgba(0, 0, 0, 0.52) !important;
+    }
+
+    #banner3DCard {
+      background:
+        radial-gradient(ellipse 65% 55% at 50% -10%, rgba(255, 248, 232, 0.15) 0%, transparent 72%),
+        linear-gradient(180deg, #34373b 0%, #27292d 60%, #1d1f22 100%) !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+      border-top-color: rgba(255, 255, 255, 0.24) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.20),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.32),
+        0 20px 48px rgba(0, 0, 0, 0.56) !important;
+    }
+
+    .glass-panel:not([data-view-officer]) {
+      background: linear-gradient(180deg, #34373c 0%, #26292d 100%) !important;
+      border-color: rgba(255, 255, 255, 0.11) !important;
+      border-top-color: rgba(255, 255, 255, 0.22) !important;
+      border-bottom-color: rgba(0, 0, 0, 0.52) !important;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.34),
+        0 5px 0 #181a1c,
+        0 14px 30px rgba(0, 0, 0, 0.50) !important;
+    }
+
+    [data-view-officer] {
+      background: linear-gradient(175deg, #3a3d42 0%, #2a2d31 62%, #202226 100%) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      border-top-color: rgba(255, 255, 255, 0.28) !important;
+      border-bottom-color: rgba(0, 0, 0, 0.72) !important;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.52),
+        0 6px 0 #16181a,
+        0 16px 32px rgba(0, 0, 0, 0.56) !important;
+    }
+    [data-view-officer]:hover {
+      border-top-color: rgba(243, 224, 194, 0.75) !important;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.52),
+        0 8px 0 #16181a,
+        0 22px 40px rgba(0, 0, 0, 0.64) !important;
+    }
+
+    /* Strip bluish tints from Tailwind bg-slate-900 / bg-slate-950 / bg-blue-950 / bg-sky-950 inner boxes */
+    [class*="bg-slate-900"],
+    [class*="bg-slate-950"],
+    [class*="bg-blue-950"],
+    [class*="bg-sky-950"],
+    [class*="bg-indigo-950"] {
+      background-color: rgba(34, 36, 40, 0.88) !important;
+      background-image: linear-gradient(180deg, rgba(58, 61, 66, 0.42) 0%, rgba(28, 30, 33, 0.55) 100%) !important;
+    }
+
+    /* Keep bright neutral 3D shadow on player chips, worker chips, and public sections */
+    #aboutWorkersList > div,
+    #heroWorkersStrip > div,
+    #heroWorkersStrip button,
+    #publicPrizesSection,
+    #publicGallerySection,
+    #publicAboutSection,
+    #homeLiveScorePreview,
+    .viewer-tab-btn:not(.active) {
+      background: linear-gradient(180deg, #36393e 0%, #26282c 100%) !important;
+      border-color: rgba(255, 255, 255, 0.13) !important;
+      border-top-color: rgba(255, 255, 255, 0.24) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.36),
+        0 4px 10px rgba(0, 0, 0, 0.42) !important;
+    }
+
+    /* Replace harsh sky/blue borders with calm soft graphite/warm highlight borders */
+    [class*="border-sky-"],
+    [class*="border-blue-"] {
+      border-color: rgba(255, 255, 255, 0.16) !important;
+    }
+
+    /* Ensure cream location/organizer pills stay warm & sharp */
+    #banner3DCard .rounded-full.bg-blue-950\/90,
+    #heroOrganizerBadge {
+      background: linear-gradient(180deg, #f3e2c7 0%, #dcc098 100%) !important;
+      border-color: rgba(255, 248, 232, 0.90) !important;
+      color: #1a1c1f !important;
+    }
+    /* ===== END NEUTRAL GRAPHITE-CHARCOAL 3D SHADOW OVERRIDE ===== */
+    
+    /* ===== CLEAN STRAIGHT 7-COLOR RAINBOW 3D TITLE (2 BALANCED LINES) ===== */
+    #heroTitleDisplay.title-3d {
+      display: inline-flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0 !important;
+      padding: 0.04em 0.12em 0.08em 0.12em !important;
+      line-height: 1.24 !important;
+      font-weight: 900 !important;
+      transform: none !important;
+      background: none !important;
+      -webkit-background-clip: border-box !important;
+      background-clip: border-box !important;
+      -webkit-text-fill-color: initial !important;
+      filter: none !important;
+    }
+    #heroTitleDisplay.title-3d::after {
+      display: none !important;
+      content: none !important;
+    }
+    .title-rainbow-line {
+      display: inline-block;
+      padding: 0.34em 0.12em 0.16em 0.12em;
+      overflow: visible;
+      background: linear-gradient(
+        90deg,
+        #ff4d4d 0%,
+        #ff9933 17%,
+        #ffe047 34%,
+        #3be070 50%,
+        #38cfff 67%,
+        #6b7cff 83%,
+        #d15cff 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      /* Light, clean, subtle 3D lift — straight, zero heavy slab */
+      /* Soft, subtle 3D embossed lift from background (clean, not heavy) */
+      filter:
+        drop-shadow(0px 1.5px 0px rgba(0, 0, 0, 0.65))
+        drop-shadow(0px 3px 0px rgba(0, 0, 0, 0.45))
+        drop-shadow(0px 4.5px 0px rgba(0, 0, 0, 0.25))
+        drop-shadow(0px 9px 14px rgba(0, 0, 0, 0.52));
+    }
+    .title-line-top {
+      font-size: 1.56em;
+      line-height: 1.18;
+      padding: 0.32em 0.12em 0.08em 0.12em;
+      letter-spacing: 0.02em;
+    }
+    .title-line-sub {
+      font-size: 0.68em;
+      line-height: 1.18;
+      padding: 0.18em 0.12em 0.12em 0.12em;
+      letter-spacing: 0.08em;
+      margin-top: -0.62em;
+    }
+    
+    /* Admin-Selectable 3D Club Title Colors (7 Rainbow Colors + Full Rainbow) */
+    .title-color-rainbow { background: linear-gradient(90deg, #ff4d4d 0%, #ff9933 17%, #ffe047 34%, #3be070 50%, #38cfff 67%, #6b7cff 83%, #d15cff 100%) !important; }
+    .title-color-red     { background: linear-gradient(180deg, #ff9999 0%, #ff3b3b 48%, #b31212 100%) !important; }
+    .title-color-orange  { background: linear-gradient(180deg, #ffd09b 0%, #ff8c1a 48%, #b84b00 100%) !important; }
+    .title-color-yellow  { background: linear-gradient(180deg, #fff5b8 0%, #ffd82b 48%, #b87e00 100%) !important; }
+    .title-color-green   { background: linear-gradient(180deg, #a8ffc1 0%, #2ee66b 48%, #107a36 100%) !important; }
+    .title-color-cyan    { background: linear-gradient(180deg, #b8f2ff 0%, #29c5ff 48%, #006ea8 100%) !important; }
+    .title-color-blue    { background: linear-gradient(180deg, #b8c6ff 0%, #5e72ff 48%, #1e31a8 100%) !important; }
+    .title-color-violet  { background: linear-gradient(180deg, #ebb8ff 0%, #c94bff 48%, #6d12a8 100%) !important; }
+    .title-rainbow-line  { -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; color: transparent !important; }
+    
+    /* ===== FINAL RAISED 3D BOXES & DEEP SHADOW ON ALL CARDS ===== */
+    [data-view-officer] {
+      background: linear-gradient(175deg, #42464c 0%, #303338 58%, #23262a 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+      border-top-color: rgba(255, 252, 245, 0.42) !important;
+      border-bottom-color: rgba(0, 0, 0, 0.85) !important;
+      border-radius: 18px !important;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.58),
+        0 7px 0 #101214,
+        0 12px 18px rgba(0, 0, 0, 0.55),
+        0 24px 38px rgba(0, 0, 0, 0.72) !important;
+      margin-bottom: 6px !important;
+    }
+    [data-view-officer]:hover {
+      transform: translateY(-4px) !important;
+      border-top-color: rgba(243, 224, 194, 0.85) !important;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.58),
+        0 10px 0 #101214,
+        0 18px 26px rgba(0, 0, 0, 0.62),
+        0 30px 46px rgba(0, 0, 0, 0.78) !important;
+    }
+    .glass-panel:not([data-view-officer]),
+    #publicPrizesSection,
+    #publicGallerySection,
+    #publicAboutSection,
+    #viewerTabsBarWrap,
+    #adminSidebar {
+      border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+      border-top-color: rgba(255, 252, 245, 0.34) !important;
+      border-bottom-color: rgba(0, 0, 0, 0.78) !important;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.45),
+        0 6px 0 #111316,
+        0 16px 32px rgba(0, 0, 0, 0.62) !important;
+    }
+    #aboutWorkersList > div,
+    #heroWorkersStrip > div,
+    #heroWorkersStrip button {
+      border: 1px solid rgba(255, 255, 255, 0.20) !important;
+      border-top-color: rgba(255, 252, 245, 0.34) !important;
+      border-bottom-color: rgba(0, 0, 0, 0.75) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 3px 0 #121417,
+        0 8px 16px rgba(0, 0, 0, 0.50) !important;
+    }
+    /* ===== END MATTE SLATE 3D STUDIO THEME ===== */
   </style>
 </head>
 <body class="antialiased selection:bg-amber-400 selection:text-slate-950">
@@ -1255,7 +1742,10 @@
         <div class="mb-4">
           <div class="mb-1.5 px-2.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300/70">टूर्नामेंट</div>
           <div class="space-y-1">
-            <button type="button" data-tab="scoreboard" class="tab-btn sidebar-nav-btn active">
+            <button type="button" data-tab="home" class="tab-btn sidebar-nav-btn active">
+              <span class="flex items-center gap-2.5">🏠 होम पेज (डैशबोर्ड)</span>
+            </button>
+            <button type="button" data-tab="scoreboard" class="tab-btn sidebar-nav-btn">
               <span class="flex items-center gap-2.5"><i data-lucide="activity" class="h-4 w-4 text-emerald-300"></i> लाइव स्कोरबोर्ड</span>
               <span id="navScoreBadge" class="sidebar-badge">LIVE</span>
             </button>
@@ -1374,8 +1864,9 @@
 
           <!-- Center: 3D Embossed Club Title & Location -->
           <div class="layer-z-3 flex flex-1 flex-col items-center justify-center px-2 text-center">
-            <div class="overflow-visible"><h1 id="heroTitleDisplay" class="title-3d text-3xl font-black tracking-wide sm:text-4xl lg:text-[2.95rem] xl:text-[3.35rem]">
-              जय मां काली स्पोर्टिंग क्लब
+            <div class="overflow-visible"><h1 id="heroTitleDisplay" class="title-3d text-3xl font-black sm:text-4xl lg:text-[2.95rem] xl:text-[3.35rem]">
+              <span class="title-rainbow-line title-line-top">जय मां काली</span>
+              <span class="title-rainbow-line title-line-sub">स्पोर्टिंग क्लब</span>
             </h1></div>
 
             <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2.5">
@@ -1442,8 +1933,8 @@
           <div id="heroWorkersStrip" class="mx-auto max-w-full pt-1 text-center"></div>
         </div>
 
-        <!-- Quick Hero Metrics Strip -->
-        <div class="layer-z-1 mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <!-- Quick Hero Metrics Strip (shown ONLY on Live Score & Teams/Points Table tabs) -->
+        <div class="hero-live-stats-strip layer-z-1 mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           <button type="button" data-jump-tab="teams" class="cursor-pointer rounded-2xl border border-amber-400/35 bg-slate-950/75 px-3.5 py-2.5 text-center shadow-inner transition hover:border-amber-300 hover:bg-slate-900/90" title="सभी टीमें देखें">
             <div id="statTeamsCount" class="text-xl font-black text-amber-300">0</div>
             <div id="statTeamsLabel" class="text-xs font-semibold text-slate-200 underline decoration-amber-400/50 underline-offset-2">कुल क्रिकेट टीमें ↗</div>
@@ -1500,6 +1991,25 @@
 
     <!-- ==================== TAB 0: MAIN DASHBOARD / HOME (Default First View) ==================== -->
     <section id="tab-home" class="space-y-5">
+      <!-- Main Dashboard Header & Quick KPI Summary Strip -->
+      <div class="glass-panel rounded-3xl p-4 sm:p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div>
+            <h2 class="flex items-center gap-2 text-lg font-black text-amber-300 sm:text-xl">
+              📊 टूर्नामेंट डैशबोर्ड
+            </h2>
+            <p class="mt-0.5 text-[11px] font-semibold text-slate-300">क्लब की पूरी झलक — लाइव स्कोर, टीमें, अंक तालिका और समिति एक ही जगह</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-jump-tab="scoreboard" class="rounded-full border border-emerald-400/50 bg-emerald-600/25 px-3 py-1 text-[11px] font-extrabold text-emerald-100 hover:bg-emerald-600/40">🔴 लाइव स्कोर</button>
+            <button type="button" data-jump-tab="teams" class="rounded-full border border-sky-400/50 bg-sky-600/25 px-3 py-1 text-[11px] font-extrabold text-sky-100 hover:bg-sky-600/40">👥 टीमें</button>
+            <button type="button" data-jump-tab="bracket" class="rounded-full border border-amber-400/50 bg-amber-600/25 px-3 py-1 text-[11px] font-extrabold text-amber-100 hover:bg-amber-600/40">🏆 जीत-हार</button>
+            <button type="button" data-jump-tab="members" class="rounded-full border border-rose-400/45 bg-rose-600/25 px-3 py-1 text-[11px] font-extrabold text-rose-100 hover:bg-rose-600/40">🎖️ समिति</button>
+          </div>
+        </div>
+        <div id="homeDashboardStats" class="grid grid-cols-2 gap-3 lg:grid-cols-4"></div>
+      </div>
+
       <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <!-- Live Match Snapshot Card -->
         <div class="glass-panel rounded-3xl border border-amber-400/40 p-5">
@@ -1830,6 +2340,10 @@
           <p class="admin-only text-xs text-slate-400">किसी भी मैच कार्ड पर क्लिक करके टीमों का नाम, स्कोर और विजेता चुनें। जीतने वाली टीम अपने-आप अगले राउंड में पहुँच जाएगी।</p>
         </div>
         <div class="flex flex-wrap gap-2">
+          <div class="inline-flex rounded-xl border border-amber-400/40 bg-slate-900/80 p-1">
+            <button id="bracketMode8Btn" type="button" class="rounded-lg bg-amber-500/30 px-3 py-1.5 text-xs font-extrabold text-amber-100">8 टीम ट्री</button>
+            <button id="bracketMode32Btn" type="button" class="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white">32 टीम ट्री (R32 → Final)</button>
+          </div>
           <button id="autoFillBracketBtn" type="button" class="admin-only flex items-center gap-1.5 rounded-xl border border-emerald-400/50 bg-emerald-600/20 px-3.5 py-2 text-xs font-extrabold text-emerald-200 hover:bg-emerald-600/35">
             <i data-lucide="wand-2" class="h-4 w-4"></i> टीमों से ऑटो-मैप भरें
           </button>
@@ -1851,7 +2365,15 @@
         <div id="bracketTreeContainer" class="grid min-w-[820px] grid-cols-4 items-center gap-5">
           <!-- Column 1: Quarter Finals -->
           <div class="space-y-3">
-            <div class="rounded-xl bg-slate-800/90 py-1.5 text-center text-xs font-extrabold uppercase tracking-wider text-amber-300 border border-amber-400/25">राउंड 1 / क्वार्टर फाइनल</div>
+            <div id="bracketWrapR32" class="hidden min-w-[210px] shrink-0 space-y-2">
+          <div class="text-center text-xs font-black uppercase tracking-wide text-amber-300">राउंड ऑफ़ 32 (16 मैच)</div>
+          <div id="bracketColR32" class="space-y-2.5"></div>
+        </div>
+        <div id="bracketWrapR16" class="hidden min-w-[210px] shrink-0 space-y-2">
+          <div class="text-center text-xs font-black uppercase tracking-wide text-sky-300">राउंड ऑफ़ 16 (8 मैच)</div>
+          <div id="bracketColR16" class="space-y-4"></div>
+        </div>
+        <div class="rounded-xl bg-slate-800/90 py-1.5 text-center text-xs font-extrabold uppercase tracking-wider text-amber-300 border border-amber-400/25">राउंड 1 / क्वार्टर फाइनल</div>
             <div id="bracketColQF" class="space-y-3"></div>
           </div>
           <!-- Column 2: Semi Finals -->
@@ -1941,6 +2463,24 @@
           <h2 id="tabAboutClubName" class="mt-3 text-xl font-black text-amber-300 sm:text-2xl">जय मां काली स्पोर्टिंग क्लब</h2>
         </div>
         <div id="tabAboutContent" class="mx-auto max-w-3xl space-y-4 text-center"></div>
+      </div>
+
+      <!-- Officers Names, Icons & Written Bio (About Tab Only) -->
+      <div class="glass-panel rounded-3xl border border-amber-400/35 p-5 sm:p-6">
+        <div class="mb-4 text-center">
+          <h3 class="text-base font-black text-amber-300 sm:text-lg">🎖️ पदाधिकारी परिचय</h3>
+          <p class="mt-0.5 text-[11px] font-semibold text-slate-300">क्लब के सभी पदाधिकारियों के नाम और उनके बारे में लिखा परिचय</p>
+        </div>
+        <div id="aboutOfficersBioList" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+      </div>
+
+      <!-- All Workers List inside About Tab -->
+      <div class="glass-panel rounded-3xl border border-emerald-400/30 p-5 sm:p-6">
+        <div class="mb-4 text-center">
+          <h3 class="text-base font-black text-emerald-300 sm:text-lg">🤝 समस्त कार्यकर्ता (<span id="aboutWorkersCount">0</span>)</h3>
+          <p class="mt-0.5 text-[11px] font-semibold text-slate-300">क्लब व टूर्नामेंट के सफल आयोजन में योगदान देने वाले सभी कार्यकर्ता</p>
+        </div>
+        <div id="aboutWorkersList" class="flex flex-wrap justify-center gap-2"></div>
       </div>
     </section>
 
@@ -2480,7 +3020,8 @@
         scorerPin: '1111',
         sport: 'cricket',
         heroBgPhoto: '',
-        navBarPhoto: ''
+        navBarPhoto: '',
+        titleTheme: 'rainbow'
       },
       prizes: [],
       gallery: [],
@@ -2640,12 +3181,19 @@
       const sLbl = document.getElementById('viewerScorerBtnLabel');
       if (sLbl) sLbl.textContent = isScorer ? 'स्कोरर लॉगआउट' : 'स्कोरर लॉगिन';
       const activeSb = !document.getElementById('tab-scoreboard')?.classList.contains('hidden');
+      const activeTabName = ['home', 'scoreboard', 'teams', 'bracket', 'members', 'about', 'share'].find(t => !document.getElementById(`tab-${t}`)?.classList.contains('hidden')) || 'home';
       document.body.classList.toggle('on-scoreboard-tab', Boolean(activeSb));
+      document.body.classList.toggle('on-about-tab', activeTabName === 'about');
+      document.body.classList.toggle('hide-hero-committee', ['scoreboard', 'teams', 'bracket', 'about'].includes(activeTabName));
+      document.body.classList.toggle('hide-hero-live-stats', !['scoreboard', 'teams'].includes(activeTabName));
       const btn = document.getElementById('toggleAdminBtn');
       const lbl = document.getElementById('toggleAdminLabel');
       if (isAdmin) {
         if (lbl) lbl.textContent = 'पब्लिक पेज देखें';
         if (btn) btn.className = 'flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-100 hover:bg-emerald-500/30';
+        // Make sure Admin sidebar highlights whichever tab is currently visible
+        const visTab = ['home', 'scoreboard', 'teams', 'bracket', 'members', 'about', 'share'].find(t => !document.getElementById(`tab-${t}`)?.classList.contains('hidden')) || 'home';
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === visTab));
       } else {
         if (lbl) lbl.textContent = 'एडमिन लॉगिन';
         // Viewer lands on MAIN DASHBOARD ('home') showing full Hero + All 7 Officers + All 24 Workers + Live Previews + Prizes + Gallery + About!
@@ -2657,6 +3205,8 @@
         });
         document.body.classList.toggle('on-scoreboard-tab', defaultTab === 'scoreboard');
         document.body.classList.toggle('on-about-tab', defaultTab === 'about');
+        document.body.classList.toggle('hide-hero-committee', ['scoreboard', 'teams', 'bracket', 'about'].includes(defaultTab));
+        document.body.classList.toggle('hide-hero-live-stats', !['scoreboard', 'teams'].includes(defaultTab));
         document.querySelectorAll('.viewer-tab-btn').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-viewer-tab') === defaultTab);
         });
@@ -2763,7 +3313,8 @@
           about: state.about || {},
           match: state.match,
           matchHistory: state.matchHistory,
-          bracket: state.bracket
+          bracket: state.bracket,
+          bracketMode: state.bracketMode || '8'
         };
         lastCloudTimestamp = payload.updatedAt;
         const res = await fetch(`${url}/jmk_club_state.json`, {
@@ -2904,7 +3455,9 @@
       }
       const ic = getOfficerRoleIcon(o && o.role);
       const svg = window.renderIconSvg ? window.renderIconSvg(ic, iconCls) : `<i data-lucide="${ic}" class="${iconCls}"></i>`;
-      return `<div class="flex ${sizeCls} shrink-0 items-center justify-center rounded-full border-2 border-amber-400/55 bg-gradient-to-br from-amber-500/20 to-red-700/25 text-amber-300 shadow-inner">${svg}</div>`;
+      const tilePalettes = ['officer-3d-emerald', 'officer-3d-teal', 'officer-3d-orange', 'officer-3d-blue'];
+      const pIdx = Math.abs((o && o.role ? o.role.length : 0) + (o && o.role ? o.role.charCodeAt(0) : 0)) % tilePalettes.length;
+      return `<div class="officer-3d-icon ${tilePalettes[pIdx]} flex ${sizeCls} shrink-0 items-center justify-center">${svg}</div>`;
     }
 
     function compressImageFile(file, maxSize, callback) {
@@ -2980,7 +3533,19 @@
     }
 
     function renderHero() {
-      document.getElementById('heroTitleDisplay').textContent = state.club.title;
+      const heroTitleEl = document.getElementById('heroTitleDisplay');
+      if (heroTitleEl) {
+        const rawT = (state.club.title || 'जय मां काली स्पोर्टिंग क्लब').trim();
+        const th = ['rainbow','red','orange','yellow','green','cyan','blue','violet'].includes(state.club.titleTheme) ? state.club.titleTheme : 'rainbow';
+        const cCls = 'title-color-' + th;
+        const thSel = document.getElementById('heroTitleThemeSelect');
+        if (thSel && document.activeElement !== thSel) thSel.value = th;
+        if (rawT === 'जय मां काली स्पोर्टिंग क्लब') {
+          heroTitleEl.innerHTML = `<span class="title-rainbow-line title-line-top ${cCls}">जय मां काली</span><span class="title-rainbow-line title-line-sub ${cCls}">स्पोर्टिंग क्लब</span>`;
+        } else {
+          heroTitleEl.innerHTML = `<span class="title-rainbow-line title-line-top ${cCls}">${escapeHtml(rawT)}</span>`;
+        }
+      }
       const bgLayer = document.getElementById('heroBgPhotoLayer');
       const bgOverlay = document.getElementById('heroBgOverlayLayer');
       if (bgLayer && bgOverlay) {
@@ -3239,6 +3804,24 @@
               </div>
             </div>
           </div>
+
+          <!-- Admin 3D Club Title Color Selector (7 Rainbow Colors + Full Rainbow) -->
+          <div class="rounded-xl border border-amber-400/35 bg-slate-950/60 p-3 space-y-2 mt-3">
+            <div class="text-xs font-extrabold text-amber-300">🎨 मुख्य नाम ("जय मां काली स्पोर्टिंग क्लब") का 3D रंग बदलें</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="heroTitleThemeSelect" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-amber-100 focus:border-amber-400 focus:outline-none">
+                <option value="rainbow">🌈 सातों रंग (इंद्रधनुष 3D)</option>
+                <option value="red">🔴 लाल (Red 3D)</option>
+                <option value="orange">🟠 नारंगी / केसरी (Orange 3D)</option>
+                <option value="yellow">🟡 सुनहरा / पीला (Gold / Yellow 3D)</option>
+                <option value="green">🟢 हरा (Green 3D)</option>
+                <option value="cyan">🩵 आसमानी (Sky / Cyan 3D)</option>
+                <option value="blue">🔵 नीला (Blue 3D)</option>
+                <option value="violet">🟣 बैंगनी (Violet 3D)</option>
+              </select>
+              <span id="heroTitleThemeStatus" class="text-[11px] font-bold text-emerald-300">चुनते ही तुरंत सेव होगा</span>
+            </div>
+          </div>
         `).join('');
       }
     }
@@ -3409,7 +3992,7 @@
         .filter(o => !q || o.role.toLowerCase().includes(q) || o.names.toLowerCase().includes(q) || (o.phone || '').includes(q));
 
       const makeTreeCard = (o, levelCls = '', sizeAvatar = 'h-12 w-12', iconCls = 'h-6 w-6') => `
-        <div data-view-officer="${o.idx}" role="button" tabindex="0" title="पूरा परिचय देखें" class="glass-panel relative flex cursor-pointer flex-col items-center rounded-2xl border-2 border-amber-400/55 bg-gradient-to-b from-slate-900/95 via-slate-900/90 to-red-950/35 px-4 py-3 text-center shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition hover:-translate-y-0.5 hover:border-amber-300 ${levelCls}">
+        <div data-view-officer="${o.idx}" role="button" tabindex="0" title="पूरा परिचय देखें" class="glass-panel relative flex h-full min-h-[212px] cursor-pointer flex-col items-center justify-between rounded-2xl border-2 border-amber-400/55 bg-gradient-to-b from-slate-900/95 via-slate-900/90 to-red-950/35 px-4 py-3.5 text-center shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition hover:-translate-y-0.5 hover:border-amber-300 ${levelCls}">
           <div class="admin-only absolute right-1.5 top-1.5 flex gap-1">
             <button type="button" data-edit-officer="${o.idx}" class="rounded-md bg-slate-800/90 p-1 text-slate-300 hover:bg-amber-500 hover:text-slate-950" title="संपादित करें">
               ${window.renderIconSvg ? window.renderIconSvg('pencil', 'h-3 w-3') : '<i data-lucide="pencil" class="h-3 w-3"></i>'}
@@ -3439,16 +4022,16 @@
       const renderBranchRow = (items, isRoot = false) => {
         if (!items || items.length === 0) return '';
         if (isRoot && items.length === 1) {
-          return `<div class="flex justify-center w-full">${makeTreeCard(items[0], 'w-full max-w-[300px] border-amber-300 shadow-[0_0_28px_rgba(251,191,36,0.22)]', 'h-16 w-16', 'h-7 w-7')}</div>`;
+          return `<div class="flex justify-center w-full">${makeTreeCard(items[0], 'w-full sm:w-[250px] border-amber-300 shadow-[0_0_28px_rgba(251,191,36,0.22)]', 'h-14 w-14', 'h-6 w-6')}</div>`;
         }
         return `
           <div class="relative w-full">
             ${items.length > 1 ? '<div class="mx-auto hidden h-0.5 w-[68%] bg-gradient-to-r from-transparent via-amber-400/75 to-transparent sm:block"></div>' : ''}
-            <div class="mt-0 flex flex-wrap justify-center gap-3.5 sm:mt-2">
+            <div class="mt-0 flex flex-wrap items-stretch justify-center gap-4 sm:mt-2">
               ${items.map(item => `
-                <div class="flex w-full flex-col items-center sm:w-[225px] md:w-[240px]">
-                  ${items.length > 1 ? '<div class="hidden h-3 w-0.5 bg-amber-400/80 sm:block"></div>' : ''}
-                  ${makeTreeCard(item, 'w-full')}
+                <div class="flex w-full flex-col items-center sm:w-[250px]">
+                  ${items.length > 1 ? '<div class="hidden h-3 w-0.5 shrink-0 bg-amber-400/80 sm:block"></div>' : ''}
+                  ${makeTreeCard(item, 'w-full flex-1')}
                 </div>
               `).join('')}
             </div>
@@ -3817,6 +4400,10 @@
           ['home', 'scoreboard', 'teams', 'bracket', 'members', 'about', 'share'].forEach(t => {
             document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== target);
           });
+          document.body.classList.toggle('on-scoreboard-tab', target === 'scoreboard');
+          document.body.classList.toggle('on-about-tab', target === 'about');
+          document.body.classList.toggle('hide-hero-committee', ['scoreboard', 'teams', 'bracket', 'about'].includes(target));
+          document.body.classList.toggle('hide-hero-live-stats', !['scoreboard', 'teams'].includes(target));
         });
       });
 
@@ -4365,6 +4952,8 @@
           });
           document.body.classList.toggle('on-scoreboard-tab', target === 'scoreboard');
           document.body.classList.toggle('on-about-tab', target === 'about');
+          document.body.classList.toggle('hide-hero-committee', ['scoreboard', 'teams', 'bracket', 'about'].includes(target));
+          document.body.classList.toggle('hide-hero-live-stats', !['scoreboard', 'teams'].includes(target));
         });
       });
 
@@ -4732,6 +5321,34 @@
     function renderBracket() {
       if (!state.bracket) state.bracket = deepClone(DEFAULT_STATE.bracket);
       const b = state.bracket;
+      if (!state.bracketMode) state.bracketMode = '8';
+      const is32 = state.bracketMode === '32';
+      const w32 = document.getElementById('bracketWrapR32');
+      const w16 = document.getElementById('bracketWrapR16');
+      if (w32) w32.classList.toggle('hidden', !is32);
+      if (w16) w16.classList.toggle('hidden', !is32);
+      const b8Btn = document.getElementById('bracketMode8Btn');
+      const b32Btn = document.getElementById('bracketMode32Btn');
+      if (b8Btn) b8Btn.className = is32 ? 'rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white' : 'rounded-lg bg-amber-500/30 px-3 py-1.5 text-xs font-extrabold text-amber-100';
+      if (b32Btn) b32Btn.className = is32 ? 'rounded-lg bg-amber-500/30 px-3 py-1.5 text-xs font-extrabold text-amber-100' : 'rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white';
+      if (is32) {
+        let html32 = '';
+        for (let k = 1; k <= 16; k++) {
+          const id = 'r32_' + k;
+          if (!b[id]) b[id] = { id, label: `R32 मैच ${k}`, t1: `टीम ${k*2-1}`, s1: '', t2: `टीम ${k*2}`, s2: '', winner: '' };
+          html32 += renderMatchBox(b[id]);
+        }
+        const c32 = document.getElementById('bracketColR32');
+        if (c32) c32.innerHTML = html32;
+        let html16 = '';
+        for (let k = 1; k <= 8; k++) {
+          const id = 'r16_' + k;
+          if (!b[id]) b[id] = { id, label: `R16 मैच ${k}`, t1: `विजेता R32-${k*2-1}`, s1: '', t2: `विजेता R32-${k*2}`, s2: '', winner: '' };
+          html16 += renderMatchBox(b[id]);
+        }
+        const c16 = document.getElementById('bracketColR16');
+        if (c16) c16.innerHTML = html16;
+      }
 
       document.getElementById('bracketColQF').innerHTML =
         renderMatchBox(b.qf1) + renderMatchBox(b.qf2) + renderMatchBox(b.qf3) + renderMatchBox(b.qf4);
@@ -4861,6 +5478,16 @@
         showToast('टूर्नामेंट मैप अपडेट हो गया!');
       });
 
+      document.getElementById('bracketMode8Btn')?.addEventListener('click', () => {
+        state.bracketMode = '8';
+        saveState();
+        renderBracket();
+      });
+      document.getElementById('bracketMode32Btn')?.addEventListener('click', () => {
+        state.bracketMode = '32';
+        saveState();
+        renderBracket();
+      });
       document.getElementById('autoFillBracketBtn').addEventListener('click', () => {
         const names = state.teams.map(t => t.name);
         const getN = (idx, fallback) => names[idx] || fallback;
@@ -5425,6 +6052,21 @@
           showToast('नेविगेशन बार का फ़ोटो हटा दिया गया।');
         });
       }
+      const heroThemeSel = document.getElementById('heroTitleThemeSelect');
+      if (heroThemeSel) {
+        heroThemeSel.addEventListener('change', () => {
+          state.club.titleTheme = heroThemeSel.value || 'rainbow';
+          state.updatedAt = Date.now();
+          lastCloudTimestamp = state.updatedAt;
+          renderHero();
+          saveState();
+          if (typeof pushStateToCloud === 'function' && getFirebaseUrl() && isAdmin) {
+            clearTimeout(cloudPushTimer);
+            pushStateToCloud();
+          }
+          showToast('🎨 मुख्य नाम का 3D रंग बदलकर सेव हो गया!');
+        });
+      }
 
       // Add Prize
       const prizeForm = document.getElementById('addPrizeForm');
@@ -5572,6 +6214,38 @@
         ${a.other ? `<div class="pt-1 text-xs font-semibold text-slate-300">${escapeHtml(a.other)}</div>` : ''}
       `;
       if (tabBox) tabBox.innerHTML = box.innerHTML;
+      const aboutOffList = document.getElementById('aboutOfficersBioList');
+      if (aboutOffList && Array.isArray(state.officers)) {
+        aboutOffList.innerHTML = state.officers.map((o, idx) => `
+          <div data-view-officer="${idx}" role="button" tabindex="0" class="flex cursor-pointer items-start gap-3 rounded-2xl border border-white/15 bg-slate-900/60 p-3.5 text-left transition hover:border-amber-400/60">
+            ${typeof renderOfficerAvatarHtml === 'function' ? renderOfficerAvatarHtml(o, 'h-12 w-12', 'h-5 w-5') : ''}
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full bg-gradient-to-r from-red-700 to-amber-600 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-100">${escapeHtml(o.role || '')}</span>
+                <span class="text-sm font-black text-white">${escapeHtml(o.names || '')}</span>
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-300">${o.bio ? escapeHtml(o.bio) : '<span class="text-slate-400 italic">परिचय अभी जोड़ा नहीं गया है। (पूरी जानकारी के लिए क्लिक करें)</span>'}</p>
+            </div>
+          </div>
+        `).join('');
+        aboutOffList.querySelectorAll('[data-view-officer]').forEach(el => {
+          el.addEventListener('click', () => {
+            if (typeof openPersonProfile === 'function') openPersonProfile('officer', parseInt(el.getAttribute('data-view-officer'), 10), true);
+          });
+        });
+      }
+      const aboutWorkersBox = document.getElementById('aboutWorkersList');
+      const aboutWorkersCnt = document.getElementById('aboutWorkersCount');
+      if (aboutWorkersBox && Array.isArray(state.workers)) {
+        if (aboutWorkersCnt) aboutWorkersCnt.textContent = state.workers.length;
+        aboutWorkersBox.innerHTML = state.workers.map((wName, i) => {
+          const wPhoto = (state.workerPhotos && state.workerPhotos[wName]) || '';
+          const avatarHtml = wPhoto
+            ? `<img src="${wPhoto}" alt="${escapeHtml(wName)}" class="h-6 w-6 rounded-full object-cover border border-amber-300/60" />`
+            : `<span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600/30 text-[10px] font-black text-emerald-200">${i + 1}</span>`;
+          return `<div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-slate-900/65 px-3 py-1.5 text-xs font-bold text-slate-100 shadow-sm">${avatarHtml}<span>${escapeHtml(wName)}</span></div>`;
+        }).join('');
+      }
     }
 
     function wireAboutEvents() {
@@ -5686,6 +6360,8 @@
           document.querySelectorAll('.viewer-tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-viewer-tab') === targetTab));
           document.body.classList.toggle('on-scoreboard-tab', targetTab === 'scoreboard');
           document.body.classList.toggle('on-about-tab', targetTab === 'about');
+          document.body.classList.toggle('hide-hero-committee', ['scoreboard', 'teams', 'bracket', 'about'].includes(targetTab));
+          document.body.classList.toggle('hide-hero-live-stats', !['scoreboard', 'teams'].includes(targetTab));
           const targetSec = document.getElementById(`tab-${targetTab}`);
           if (targetSec && targetSec.scrollIntoView) targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
@@ -6447,6 +7123,61 @@
 
 
     function renderHomeDashboard() {
+      // 0. Main Dashboard 3D KPI Stat Tiles
+      const statsBox = document.getElementById('homeDashboardStats');
+      if (statsBox) {
+        const totalTeams = Array.isArray(state.teams) ? state.teams.length : 0;
+        const totalMatches = Array.isArray(state.matchHistory) ? state.matchHistory.length : 0;
+        const totalCommittee = (Array.isArray(state.officers) ? state.officers.length : 0) + (Array.isArray(state.workers) ? state.workers.length : 0);
+        let leaderName = 'जल्द शुरू!';
+        let leaderSub = 'टूर्नामेंट अपडेट';
+        if (typeof computePointsTable === 'function') {
+          const ptsRows = computePointsTable();
+          if (Array.isArray(ptsRows) && ptsRows.length && ptsRows[0].played > 0) {
+            leaderName = ptsRows[0].name || 'टीम #1';
+            leaderSub = `${ptsRows[0].pts} अंक • ${ptsRows[0].won} जीत`;
+          }
+        }
+        statsBox.innerHTML = `
+          <button type="button" data-jump-tab="teams" class="glass-panel flex items-center gap-3 rounded-2xl p-3 text-left transition hover:-translate-y-0.5">
+            <div class="officer-3d-icon officer-3d-emerald flex h-11 w-11 shrink-0 items-center justify-center text-lg">👥</div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-slate-300">कुल टीमें</div>
+              <div class="font-mono text-2xl font-black leading-tight text-white">${totalTeams}</div>
+            </div>
+          </button>
+          <button type="button" data-jump-tab="bracket" class="glass-panel flex items-center gap-3 rounded-2xl p-3 text-left transition hover:-translate-y-0.5">
+            <div class="officer-3d-icon officer-3d-orange flex h-11 w-11 shrink-0 items-center justify-center text-lg">🏏</div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-slate-300">खेले गए मैच</div>
+              <div class="font-mono text-2xl font-black leading-tight text-amber-200">${totalMatches}</div>
+            </div>
+          </button>
+          <button type="button" data-jump-tab="members" class="glass-panel flex items-center gap-3 rounded-2xl p-3 text-left transition hover:-translate-y-0.5">
+            <div class="officer-3d-icon officer-3d-blue flex h-11 w-11 shrink-0 items-center justify-center text-lg">🎖️</div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-slate-300">पदाधिकारी व कार्यकर्ता</div>
+              <div class="font-mono text-2xl font-black leading-tight text-sky-200">${totalCommittee}</div>
+            </div>
+          </button>
+          <button type="button" data-jump-tab="teams" class="glass-panel flex items-center gap-3 rounded-2xl p-3 text-left transition hover:-translate-y-0.5">
+            <div class="officer-3d-icon officer-3d-teal flex h-11 w-11 shrink-0 items-center justify-center text-lg">🥇</div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-slate-300">अग्रणी टीम</div>
+              <div class="truncate text-sm font-black leading-tight text-emerald-200">${escapeHtml(leaderName)}</div>
+              <div class="text-[10px] font-semibold text-slate-300">${escapeHtml(leaderSub)}</div>
+            </div>
+          </button>
+        `;
+        statsBox.querySelectorAll('[data-jump-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const t = btn.getAttribute('data-jump-tab');
+            const tabBtn = document.querySelector(`.viewer-tab-btn[data-viewer-tab="${t}"]`);
+            if (tabBtn) tabBtn.click();
+          });
+        });
+      }
+
       // 1. Live Score Preview
       const liveBox = document.getElementById('homeLiveScorePreview');
       if (liveBox) {
