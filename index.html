@@ -2753,6 +2753,7 @@
           inauguration: state.inauguration || {},
           closing: state.closing || {},
           nextMatch: state.nextMatch || {},
+          promoBlink: state.promoBlink || { enabled: false, badge: '🔥 जल्द शुरू!', style: 'all', text: 'भव्य क्रिकेट टूर्नामेंट का जल्द शुभारंभ होने वाला है!' },
           teams: Array.isArray(state.teams) ? state.teams : [],
           teamsCount: Array.isArray(state.teams) ? state.teams.length : 0,
           prizes: Array.isArray(state.prizes) ? state.prizes : [],
@@ -2764,6 +2765,7 @@
           matchHistory: state.matchHistory,
           bracket: state.bracket
         };
+        lastCloudTimestamp = payload.updatedAt;
         const res = await fetch(`${url}/jmk_club_state.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
@@ -2808,7 +2810,14 @@
             if (!Array.isArray(data.matchHistory)) data.matchHistory = [];
             if (!Array.isArray(data.prizes)) data.prizes = [];
             if (!Array.isArray(data.gallery)) data.gallery = [];
-            state = Object.assign(deepClone(DEFAULT_STATE), data);
+            const defState = deepClone(DEFAULT_STATE);
+            state = Object.assign(defState, data);
+            state.club = Object.assign(deepClone(DEFAULT_STATE.club), data.club || {});
+            state.about = Object.assign(deepClone(DEFAULT_STATE.about), data.about || {});
+            state.promoBlink = Object.assign(deepClone(DEFAULT_STATE.promoBlink), data.promoBlink || {});
+            state.inauguration = Object.assign(deepClone(DEFAULT_STATE.inauguration), data.inauguration || {});
+            state.closing = Object.assign(deepClone(DEFAULT_STATE.closing), data.closing || {});
+            state.nextMatch = Object.assign(deepClone(DEFAULT_STATE.nextMatch), data.nextMatch || {});
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
             renderAll();
             if (showNotification) {
