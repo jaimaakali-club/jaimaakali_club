@@ -5038,11 +5038,18 @@
         if (entered === expected && nameOk) {
           isAdmin = true;
           closeAdminModal();
-          applyAdminModeUI();
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === 'scoreboard'));
           ['home', 'scoreboard', 'teams', 'bracket', 'members', 'about', 'share'].forEach(t => {
-            document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== 'scoreboard');
+            const el = document.getElementById(`tab-${t}`);
+            if (el) el.classList.toggle('hidden', t !== 'home');
           });
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === 'home'));
+          document.body.classList.remove('on-scoreboard-tab', 'on-about-tab', 'hide-hero-committee');
+          document.body.classList.add('hide-hero-live-stats');
+          applyAdminModeUI();
+          setTimeout(() => {
+            const hBtn = document.querySelector('#adminSidebar .sidebar-nav-btn[data-tab="home"]');
+            if (hBtn) hBtn.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+          }, 80);
           showToast('डैशबोर्ड खुल गया! अब आप स्कोर, टीमें और नाम एडिट कर सकते हैं।');
         } else {
           document.getElementById('adminPinError').classList.remove('hidden');
@@ -7145,6 +7152,13 @@
           document.getElementById('adminSignupNameInput').value = '';
           document.getElementById('adminSignupPinInput').value = '';
           document.getElementById('adminSignupConfirmInput').value = '';
+          ['home', 'scoreboard', 'teams', 'bracket', 'members', 'about', 'share'].forEach(t => {
+            const el = document.getElementById(`tab-${t}`);
+            if (el) el.classList.toggle('hidden', t !== 'home');
+          });
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === 'home'));
+          document.body.classList.remove('on-scoreboard-tab', 'on-about-tab', 'hide-hero-committee');
+          document.body.classList.add('hide-hero-live-stats');
           applyAdminModeUI();
           renderAdminAuthStatus();
           showToast(`स्वागत है, ${uname}! एडमिन साइन-अप पूरा हुआ और अब दूसरा साइन-अप बंद है।`);
